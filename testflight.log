@@ -1,0 +1,19 @@
+bekleniyor: 104 henüz görünmüyor
+bekleniyor: 104 henüz görünmüyor
+bekleniyor: 104 henüz görünmüyor
+bekleniyor: 104 henüz görünmüyor
+bekleniyor: 104 henüz görünmüyor
+bekleniyor: 104 henüz görünmüyor
+bekleniyor: 104 henüz görünmüyor
+build 104 VALID
+iç grup tüm build'lere erişiyor
+beta inceleme iletişim bilgisi (Kurt Yolu ile aynı)
+dış gruptan eski build çıkarıldı: 1
+dış gruba eklendi
+HATA POST v1/betaAppReviewSubmissions 422 {
+  "errors" : [ {
+    "id" : "5e93e6f3-7622-4c59-bdb5-353cc8bd035b",
+    "status" : "422",
+    "code" : "ENTITY_UNPROCESSABLE.ANOTHER_BUILD_IN_REVIEW",
+    "title" : "Another build is in review.",
+    "detail" : "Another build in the same train is already in beta review. Please submit it again once
