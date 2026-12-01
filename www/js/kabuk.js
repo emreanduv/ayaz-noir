@@ -12,7 +12,7 @@ let save={sound:true,shake:true,unlocked:1,best:0,tam:false,rh:[],done:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KAYIT)||'{}'));}catch(e){}
 if(!Array.isArray(save.rh))save.rh=[];
 function persist(){try{localStorage.setItem(KAYIT,JSON.stringify(save));}catch(e){}}
-const APP_VER='1.0.0';
+const APP_VER='1.1.0';
 const $=id=>document.getElementById(id);
 
 /* ---------- bölüm listesi (Senaryo Kitabı: Prolog + 1. Kısım) ---------- */
