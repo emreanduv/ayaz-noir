@@ -1,17 +1,23 @@
 name: TestFlight (testçilere gönder)
+# Tetik: store/TETIK-TF dosyası (içinde yapı numarası) değişince ya da elle. Günlük "ci-tf" dalına yazılır.
 on:
+  push:
+    branches: [main]
+    paths: ['store/TETIK-TF']
   workflow_dispatch:
     inputs:
       not:
         description: "Test edenlere not (boşsa varsayılan)"
         default: ""
+permissions:
+  contents: write
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
 jobs:
   gonder:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Anahtar
@@ -19,4 +25,12 @@ jobs:
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
       - env: { NOT: "${{ inputs.not }}" }
-        run: python3 araclar/asc_testflight.py
+        run: |
+          export YAPI=$(cat store/TETIK-TF | tr -d '[:space:]')
+          mkdir -p $RUNNER_TEMP/ci; python3 araclar/asc_testflight.py 2>&1 | tee $RUNNER_TEMP/ci/testflight.log
+      - name: Sonuç günlüğü (ci-tf dalı)
+        if: always()
+        run: |
+          cd $RUNNER_TEMP/ci && echo "${{ job.status }} $(date -u)" >> testflight.log
+          git init -q . && git checkout -q -b ci-tf && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm tf
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-tf

@@ -14,10 +14,14 @@ def api(m,p,b=None):
     except urllib.error.HTTPError as e: ok(f'HATA {m} {p.split("?")[0]} {e.code} {e.read().decode()[:300]}'); return None
 A=api('GET','v1/apps?filter[bundleId]=com.anduv.ayazkopru')['data'][0]['id']
 KY=api('GET','v1/apps?filter[bundleId]=com.anduv.kurtyolu')['data'][0]['id']
-for _ in range(70):
-    d=(api('GET',f'v1/builds?filter[app]={A}&sort=-uploadedDate&limit=1') or {}).get('data') or []
+YAPI=os.environ.get('YAPI','')
+d=[]
+for _ in range(80):
+    tum=(api('GET',f'v1/builds?filter[app]={A}&sort=-uploadedDate&limit=10') or {}).get('data') or []
+    d=[x for x in tum if not YAPI or x['attributes'].get('version')==YAPI]
     if d and d[0]['attributes'].get('processingState')=='VALID': break
-    print('bekleniyor:', d[0]['attributes'].get('processingState') if d else 'henüz görünmüyor'); time.sleep(30)
+    print('bekleniyor:', YAPI, d[0]['attributes'].get('processingState') if d else 'henüz görünmüyor'); time.sleep(30)
+if not d or d[0]['attributes'].get('processingState')!='VALID': ok('build hazır değil: '+YAPI); raise SystemExit(1)
 b=d[0]; B=b['id']; ok('build '+b['attributes']['version']+' '+str(b['attributes'].get('processingState')))
 if b['attributes'].get('usesNonExemptEncryption') is None:
     api('PATCH',f'v1/builds/{B}',{'data':{'type':'builds','id':B,'attributes':{'usesNonExemptEncryption':False}}})
@@ -40,7 +44,7 @@ ic=[k for k,v in mevcut.items() if k.endswith('İç Test') or k=='Mr. Anduv! Eki
 ig=mevcut[ic[0]] if ic else grup('Mr. Anduv! İç Test',True)
 if ig:
     testci_ekle(ig,['emreanduv@hotmail.com'])
-    if api('POST',f'v1/betaGroups/{ig}/relationships/builds',{'data':[{'type':'builds','id':B}]}) is not None: ok('iç gruba eklendi')
+    ok('iç grup tüm build\'lere erişiyor')
 eg=grup('Mr. Anduv! Testçiler',False)
 bl=api('GET',f'v1/apps/{A}/betaAppLocalizations')
 if bl is not None and not bl['data']:
@@ -55,6 +59,8 @@ if l is not None:
     if l['data']: api('PATCH',f"v1/betaBuildLocalizations/{l['data'][0]['id']}",{'data':{'type':'betaBuildLocalizations','id':l['data'][0]['id'],'attributes':{'whatsNew':NOT}}})
     else: api('POST','v1/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':'tr','whatsNew':NOT},'relationships':{'build':{'data':{'type':'builds','id':B}}}}})
 if eg:
+    eski=[x['id'] for x in (api('GET',f'v1/betaGroups/{eg}/builds?limit=50') or {}).get('data',[]) if x['id']!=B]
+    if eski and api('DELETE',f'v1/betaGroups/{eg}/relationships/builds',{'data':[{'type':'builds','id':i} for i in eski]}) is not None: ok('dış gruptan eski build çıkarıldı: %d'%len(eski))
     if api('POST',f'v1/betaGroups/{eg}/relationships/builds',{'data':[{'type':'builds','id':B}]}) is not None: ok('dış gruba eklendi')
     testci_ekle(eg,TESTCI)
     st=api('GET',f'v1/builds/{B}/betaAppReviewSubmission')
