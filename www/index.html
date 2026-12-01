@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script>
+<meta charset="utf-8"><script>window.ESITLE_HARIC=/kutu|kumanda/;</script><script src="esitle.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ayaz</title>
+<style>
+@font-face{font-family:"Rubik";font-weight:500;font-display:block;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rubik";font-weight:500;font-display:block;src:url(fonts/rubik-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Rubik";font-weight:800;font-display:block;src:url(fonts/rubik-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rubik";font-weight:800;font-display:block;src:url(fonts/rubik-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bungee";font-weight:400;font-display:block;src:url(fonts/bungee-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bungee";font-weight:400;font-display:block;src:url(fonts/bungee-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="ikon-512.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e2b866;--gold2:#9aa8b8;--ink:#04060a;--cream:#e9eef3;--red:#8e2328;--redD:#561216;--panel:#121822}
+html,body{height:100%;background:#05070b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{font-family:"Rubik",sans-serif;color:var(--gold)}
+#frame{position:fixed;left:6px;right:6px;top:6px;bottom:6px;padding:7px;border:2px solid var(--gold2);border-radius:14px;background:#000;box-shadow:0 0 0 3px #161d28,0 0 0 5px #586474}
+#screen{position:relative;width:100%;height:100%;background:#000;border-radius:7px;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image-rendering:auto}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px;text-align:center;overflow-x:hidden;overflow-y:auto}
+.ov>*{flex-shrink:0}
+.ov[hidden]{display:none!important}
+.ov.dim{background:rgba(5,7,11,.95)}
+#ovTitle>.mb,#ovSel .mb,#ovTam>.mb,#ovWin>.mb{width:min(300px,86%);min-width:0}
+.ov h2{font:400 22px "Bungee",sans-serif;color:var(--cream);letter-spacing:2px;text-shadow:2px 2px 0 var(--ink),0 0 14px rgba(160,190,220,.35)}
+.ov p{color:var(--cream);font-size:13px;line-height:1.45;max-width:340px}
+.mb{min-width:62%;max-width:340px;padding:11px 14px;border:2px solid #6c7a8c;border-radius:9px;background:linear-gradient(180deg,rgba(30,38,52,.94),rgba(14,18,26,.94));color:#e9eef3;font:800 18px "Rubik",sans-serif;box-shadow:0 3px 0 var(--ink),inset 0 1px 0 rgba(255,255,255,.08)}
+.mb.ana{border-color:var(--gold);color:#ffe2a6;background:linear-gradient(180deg,rgba(70,48,22,.95),rgba(30,20,10,.95))}
+.mb.sm{font-size:15px;padding:9px 12px;min-width:0}
+.mb[disabled]{opacity:.45}
+.mb:active{transform:translateY(2px)}
+.mb .alt{display:block;font:500 12px "Rubik",sans-serif;color:#a8b4c2;margin-top:2px}
+.row2{display:flex;gap:10px;justify-content:center;width:100%;max-width:420px}
+.row2 .mb{flex:1;min-width:0}
+#ovTitle{justify-content:flex-start;padding-top:10px;gap:8px}
+#ovTitle .top{display:flex;justify-content:space-between;align-items:stretch;gap:6px;width:100%}
+#ovTitle .top .mb{font-size:13px;padding:7px 10px;white-space:nowrap}
+#ovTitle .top #bMusic{margin-left:auto;min-width:38px}
+#ovTitle .logo{margin-top:auto;font:400 54px/1 "Bungee",sans-serif;text-align:center;color:#eef4fa;letter-spacing:8px;padding-left:8px;text-shadow:3px 3px 0 var(--ink),0 0 22px rgba(170,205,240,.55)}
+#ovTitle .sub{font:500 14px "Rubik",sans-serif;color:#c9d3de;font-style:italic;margin-top:-2px;margin-bottom:auto;text-shadow:1px 1px 0 var(--ink)}
+.imza{font-size:12px;color:var(--gold);opacity:.9;margin-top:2px;text-shadow:1px 1px 0 var(--ink)}
+#ovHelp{justify-content:flex-start;overflow:hidden}
+#ovHelp .list{width:100%;max-width:460px;text-align:left;display:flex;flex-direction:column;gap:7px;margin:4px 0;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+#ovSet .mb,#ovPause .mb:not(.row2 .mb){width:min(300px,88%);min-width:0}
+#ovHelp .it{background:rgba(22,28,40,.9);border:1px solid #3a4658;border-radius:8px;padding:7px 9px;color:var(--cream);font-size:13px;line-height:1.38}
+#ovHelp .it b{color:var(--gold)}
+#ovSel{justify-content:flex-start}
+#selList{display:flex;flex-direction:column;gap:7px;width:100%;align-items:center;overflow-y:auto;flex:1 1 auto;min-height:0}
+#selList .mb{text-align:left;font-size:16px}
+#coach{position:absolute;left:8px;right:8px;top:30px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;background:rgba(5,7,11,.92);border:2px solid var(--gold);border-radius:10px;color:var(--cream);font-size:14px;line-height:1.4;text-align:center}
+#coach[hidden]{display:none}
+#coach b{color:var(--gold)}
+#coach.soft{pointer-events:none;background:rgba(5,7,11,.78)}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(5,7,11,.92);border:1px solid var(--gold);color:var(--cream);font-size:13px;white-space:nowrap}
+#toast[hidden]{display:none}
+.tp-odak{outline:3px solid #fff3c0!important;outline-offset:3px}
+/* klasik kumanda kabuğu (Kurt Yolu ölçüsü; Ayaz teması: gece, kar, sokak lambası) */
+.tp-kabuk{position:fixed;left:0;right:0;bottom:0;top:0;z-index:0;touch-action:none;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 100%,rgba(226,184,102,.10),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),linear-gradient(180deg,#1a212c,#10151d 60%,#0a0d13)}
+.tp-kabuk[hidden]{display:none}
+#frame{z-index:1}
+.tp-ad{position:absolute;color:#dfe7ef;font:400 15px "Bungee",sans-serif;letter-spacing:6px;white-space:nowrap;opacity:.92;text-shadow:1px 1px 0 var(--ink),0 0 10px rgba(170,205,240,.4)}
+.tp-imza{position:absolute;color:var(--gold);opacity:.8;font:400 12px "Rubik",sans-serif;white-space:nowrap;pointer-events:none}
+.tp-hac{position:absolute;width:130px;height:130px;transform-origin:0 0}
+.tp-hac i{position:absolute;background:#0b0f15;border:2px solid #3c4858;box-sizing:border-box}
+.tp-hac i.d{left:43px;top:0;width:44px;height:130px;border-radius:9px}
+.tp-hac i.y{left:0;top:43px;width:130px;height:44px;border-radius:9px}
+.tp-hac i.m{left:45px;top:45px;width:40px;height:40px;border:0;border-radius:0}
+.tp-hac b{position:absolute;width:0;height:0;border:9px solid transparent}
+.tp-hac .b1{left:56px;top:9px;border-bottom-color:#9fb0c2}.tp-hac .b2{left:56px;bottom:9px;border-top-color:#9fb0c2}
+.tp-hac .b3{left:9px;top:56px;border-right-color:#9fb0c2}.tp-hac .b4{right:9px;top:56px;border-left-color:#9fb0c2}
+.tp-hac.on-yukari .b1{border-bottom-color:#fff3c0}.tp-hac.on-asagi .b2{border-top-color:#fff3c0}.tp-hac.on-sol .b3{border-right-color:#fff3c0}.tp-hac.on-sag .b4{border-left-color:#fff3c0}
+.tp-dug{position:absolute;width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform-origin:100% 0;
+ background:radial-gradient(circle at 35% 30%,#b8343a,var(--red) 60%);border:3px solid #c9d3de;box-shadow:0 5px 0 var(--redD);color:#f3e6e6;font:800 28px "Rubik",sans-serif}
+.tp-dug.bas{transform:translateY(4px);box-shadow:0 1px 0 var(--redD)}
+.tp-menu{position:absolute;padding:8px 30px;border-radius:999px;background:#0b0f15;border:2px solid #3c4858;color:#c9d3de;font:800 15px "Rubik",sans-serif;letter-spacing:3px;box-shadow:0 4px 0 #030406}
+.tp-menu.bas{transform:translateY(3px);box-shadow:0 1px 0 #030406}
+</style>
+</head>
+<body>
+<div id="frame"><div id="screen">
+  <canvas id="cv"></canvas>
+  <div id="ovLang" class="ov dim" hidden>
+    <h2>Dil · Language</h2>
+    <button class="mb" id="lTr" type="button">Türkçe</button>
+    <button class="mb" id="lEn" type="button">English</button>
+    <div class="imza" style="margin-top:6px">Bir Mr. Anduv! yapımıdır.</div>
+  </div>
+  <div id="ovTitle" class="ov" hidden>
+    <div class="top"><button class="mb sm" id="bShare" type="button">📣 <span data-t="share"></span></button><button class="mb sm" id="bTam" type="button">★ <span data-t="tamTtl"></span></button><button class="mb sm" id="bMusic" type="button">♪</button></div>
+    <div class="logo">AYAZ</div>
+    <div class="sub" data-t="subtitle"></div>
+    <button class="mb ana" id="bFree" type="button"><span data-t="free"></span><span class="alt" id="freeAlt"></span></button>
+    <button class="mb" id="bStory" type="button"><span data-t="story"></span><span class="alt" id="storyAlt"></span></button>
+    <div class="row2"><button class="mb sm" id="bHelp" type="button">❓ <span data-t="help"></span></button><button class="mb sm" id="bSet" type="button">⚙ <span data-t="settings"></span></button></div>
+    <div class="imza">Bir Mr. Anduv! yapımıdır.</div>
+  </div>
+  <div id="ovSel" class="ov dim" hidden>
+    <h2 data-t="story"></h2>
+    <div id="selList"></div>
+    <button class="mb sm" id="sBack" type="button" data-t="back"></button>
+  </div>
+  <div id="ovPause" class="ov dim" hidden>
+    <h2 data-t="pause"></h2>
+    <button class="mb" id="pRes" type="button" data-t="resume"></button>
+    <button class="mb" id="pRestart" type="button" data-t="restart"></button>
+    <div class="row2"><button class="mb sm" id="pHelp" type="button">❓ <span data-t="help"></span></button><button class="mb sm" id="pSet" type="button">⚙ <span data-t="settings"></span></button></div>
+    <button class="mb sm" id="pHome" type="button" data-t="home"></button>
+  </div>
+  <div id="ovSet" class="ov dim" hidden>
+    <h2 data-t="settings"></h2>
+    <button class="mb sm" id="setLang" type="button"></button>
+    <button class="mb sm" id="setSound" type="button"></button>
+    <button class="mb sm" id="setShake" type="button"></button>
+    <button class="mb sm" id="setTam" type="button">★ <span data-t="tamTtl"></span></button>
+    <button class="mb sm" id="setRestore" type="button" data-t="tamRestore"></button>
+    <button class="mb sm" id="setRate" type="button">★ <span data-t="rate"></span></button>
+    <button class="mb sm" id="setFeed" type="button">✉ <span data-t="feedback"></span></button>
+    <button class="mb sm" id="setHelp" type="button">❓ <span data-t="help"></span></button>
+    <button class="mb sm" id="setErase" type="button"></button>
+    <button class="mb" id="setOk" type="button" data-t="close"></button>
+  </div>
+  <div id="ovHelp" class="ov dim" hidden>
+    <h2 data-t="help"></h2>
+    <div class="list" id="helpList"></div>
+    <button class="mb sm" id="hReset" type="button" data-t="resetGuide"></button>
+    <button class="mb" id="hOk" type="button" data-t="ok"></button>
+  </div>
+  <div id="ovWin" class="ov dim" hidden>
+    <h2 id="winTtl"></h2>
+    <p id="winTxt"></p>
+    <button class="mb" id="wShare" type="button">📣 <span data-t="shareWin"></span></button>
+    <button class="mb" id="wGo" type="button" data-t="continue"></button>
+  </div>
+  <div id="ovTam" class="ov dim" hidden>
+    <h2>★ <span data-t="tamTtl"></span></h2>
+    <p id="tamTxt"></p>
+    <button class="mb ana" id="tBuy" type="button"></button>
+    <button class="mb sm" id="tRestore" type="button" data-t="tamRestore"></button>
+    <button class="mb sm" id="tLater" type="button" data-t="tamLater"></button>
+  </div>
+  <div id="rateBox" class="ov dim" hidden>
+    <h2 data-t="rateQ"></h2>
+    <button class="mb" id="rYes" type="button">★ <span data-t="rate"></span></button>
+    <button class="mb sm" id="rIdea" type="button" data-t="idea"></button>
+    <button class="mb sm" id="rLater" type="button" data-t="later"></button>
+  </div>
+  <div id="coach" hidden><div id="coachTxt"></div><button class="mb sm" id="coachOk" type="button" data-t="ok"></button></div>
+  <div id="toast" hidden></div>
+</div></div>
+<script src="pano.js"></script>
+<script src="js/kabuk.js"></script>
+<script src="js/cizim.js"></script>
+<script src="js/sahne.js"></script>
+<script src="js/bolumler.js"></script>
+<script src="js/oyun.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.Capacitor&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="bildirim-ortak.js"></script><script src="bildirim-paket.js"></script>
+</body>
+</html>

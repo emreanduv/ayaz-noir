@@ -1,0 +1,119 @@
+# Ayaz (emreanduv/ayaz-noir)
+
+İstanbul karında geçen noir, 2B yan kaydırmalı aksiyon. İskelet Max Payne 1 (prolog + 3 kısım, ağır çekim, atlayış, ağrı kesici yerine çay, çizgi roman kareleri, kâbus bölümleri); oynanış ve ambiyans Darkwing Duck (NES); çizim Tamga Yolu / Tulpar çizgisinde (vektör, ışık, gölge, kar). Senaryo Kitabı: https://claude.ai/artifact/32Xtit4KmvuFDvR6ejMhL1
+Önce 2B oyun baştan sona doğar; sonra 2.5B, en son Unreal 3B (emreanduv/ayaz-unreal, şimdilik duraklatıldı).
+
+- Yapı: Capacitor 8, `www/index.html` (katmanlar) + `www/js/kabuk.js` (kayıt, dil, Tam Sürüm, katmanlar, giriş, klasik kumanda, yerleşim), `cizim.js` (karakterler, eşyalar, karolar), `sahne.js` (arka planlar, ışık haritası, kar, çizgi roman kareleri), `bolumler.js` (haritalar, çizgi roman metinleri), `oyun.js` (ses, fizik, yapay zekâ, döngü).
+- Bundle ID `com.anduv.ayazkopru` (App Store Connect "Ayaz", 6841216037); Tam Sürüm ürünü `com.anduv.ayaz.tamsurum`; Prolog + 1.1–1.3 serbest (`TAM_SINIR=4`).
+- Derleme: `store/TETIK-IOS` değişince `.github/workflows/ios.yml` (macos-latest) → TestFlight; günlük `ci-ios` dalında.
+- Nişan: otomatik nişan açık; Emre "yumuşat" diyene kadar yumuşatılmaz.
+- Karakterler ve olaylar Senaryo Kitabı'ndan; yeni bölüm önce kitaba, sonra `bolumler.js`'e.
+
+
+## Test geri bildirim standardı (Mr. Anduv!, bütün oyun ve uygulamalar)
+
+Emre'nin kuralı: Google Play kapalı testinde ücretli test ekibinin (Testers Community) ve diğer test kullanıcılarının verdiği her geri bildirim **bu repodaki oyuna/uygulamaya da, bundan sonra yapılacak her yeni oyun/uygulamaya da** uygulanır. Yeni bir geri bildirim gelince bu listeye eklenir ve bütün repolara yayılır.
+
+Kaynak rapor: Malazgirt Akıncıları, Kasım 2026 (çökme yok; aşağıdaki öneriler). Örnek uygulama: emreanduv/malazgirt-akincilari, `www/js/oyun.js` içindeki "AKINCI REHBERİ, PUAN, PAYLAŞ, GÖRÜŞ (1.6)" bölümü, `www/index.html` (#coach, #scrHelp, #rateBox, #toast), `store/surum-1.6.md`.
+
+Her oyun/uygulamada olması gerekenler:
+1. **Adım adım rehber (onboarding):** Yeni bir öğe/ekran/mekanik ilk kez karşılaşıldığında kısa bir ipucu kartı (oyunlarda bir an ağır çekim). İlk "nasıl oynanır" ipucu oyuncu gerçekten yapana kadar kalsın. Görülen ipuçları cihazda saklanır; güncellemeyle gelen eski kullanıcıya bildiği temel ipuçları gösterilmez.
+2. **Yardım / "Nasıl Oynanır" ekranı:** Ana menüden, moladan ve Ayarlar'dan açılır; bütün ipuçları; "Rehberi baştan göster" düğmesi.
+3. **Uygulama içi puan:** `@capacitor-community/in-app-review` (Google Play In-App Review, iOS SKStoreReview). Anlamlı bir başarıdan sonra kibarca sor ("Puan ver / Önerim var / Sonra"), en çok 2 kez, başarısızlıktan sonra asla; Ayarlar'da her zaman "★ Puan ver". Steam/Quest/web'de gizli.
+4. **Paylaş:** `@capacitor/share`; ana menüde "Arkadaşına öner", başarı ekranında "…paylaş" (mağaza bağlantısıyla), yoksa navigator.share, yoksa panoya kopyala.
+5. **Görüş bildir:** Ayarlar → "Bize yaz": sürüm, platform ve ilerleme bilgisiyle hazır e-posta (emreanduvart@gmail.com).
+6. **Verilerimi sil:** Ayarlar'da iki dokunuşla onaylanan silme; gizlilik politikasında e-postayla silme talebi (30 gün) ve hangi verinin neden işlendiği (Meta DUC şartı).
+7. **ASO:** Kısa açıklama ve uzun açıklamanın ilk 2-3 satırı aranan kelimeleri taşır (oyunun türü + konusu + öne çıkan özellik); yenilikler metni her sürümde güncellenir; App Store notlarında emoji yok.
+8. **Mağaza başvurusu cevapları:** Kalıp metin değil, gerçek süreç ve testten sonra yapılan değişiklikler yazılır (örnek: malazgirt-akincilari `store/surum-1.6.md`).
+9. **Dil seçimi:** Oyun/uygulama açılınca ilk ekranda dil sorulur (Türkçe öne seçili, İngilizce yanında); Ayarlar'dan sonradan değiştirilebilir. Bu soru atlanmaz.
+10. **Varsayılan ayarlar sade ve oyuncu dostu:** otomatik ilerleme/oynatma gibi kendiliğinden işleyen seçenekler varsayılan olarak kapalı; tema aydınlık; yardımcıya devredilebilen işler (ör. basın toplantısı, kadro kurma) varsayılan olarak yardımcıda; otomatik kayıt açık (Champion Battle Manager örneği: Kariyer → Basın: yardımcım, Otomatik kayıt: haftada bir, Asistan kadroyu kursun: açık; Oyun → Tema: aydınlık, Otomatik devam: kapalı).
+11. **Fiyat ve Tam Sürüm (Emre'nin kuralı, 17 Kasım 2026; teyit 30 Kasım 2026; evrenin bütün ürünleri):** Yaşam Rehberi ve Nutuk Salonu hariç her ürün 1,99 $; ücretsiz indirme + oyun içinde Tam Sürüm. Bütün mağazalarda aynı düzen: insanlar indirip dener, ilk bölüm sonuna kadar oynanır, devamı için oyun içinde tek seferlik **Tam Sürüm 1,99 $** (Apple IAP / Google Play Billing / Steam / Meta; "Satın alımı geri yükle" düğmesi; kilit ekranı kibar, oyunun ortasında değil bölüm sonunda). Yaşam Rehberi ve Nutuk Salonu tamamen ücretsizdir, kilit yoktur. Repoların public olması fiyatı değiştirmez. Raporlarda ve mesajlarda "fiyat 0" gibi yanlış anlaşılacak ifade kullanılmaz. Gelişim Defteri G70.
+
+Yayın sırası: incelemedeki/testteki mağazada gönderilen sürüme onay gelene kadar dokunulmaz; onay gelince güncel sürüm yüklenir. Yayında olan mağazaya güncel sürüm hemen gönderilir. Derlemeler her zaman bütün değişiklikleri içeren daldan (main) alınır.
+
+### Yayın güvenliği (oyunlar artık mağazada; geri giden sürüm kabul edilemez)
+- Mağazaya/TestFlight'a/Play'e/Steam'e/Quest'e giden her derleme **yalnız `main` dalından** alınır. Başka dalda yapılan iş önce `main`'e birleştirilir, sonra derlenir.
+- Her derleme iş akışının başında bir **yayın öncesi kontrol** betiği çalışır (örnek: emreanduv/malazgirt-akincilari `araclar/yayin-kontrol.sh`): dal `main` mi, yukarıdaki standart özelliklerin hepsi kodda var mı, "Bir Mr. Anduv! yapımıdır." ana ekranda mı, sürüm numarası son yayınlanandan (`store/SON-SURUM`) küçük mü. Biri tutmazsa derleme durur. Bu repoda yoksa ilk işte eklenir.
+- Derlemeden önce depoyu güncelle (`git fetch`), başka bir oturumun son değişikliklerini ezme; birleştirmeden önce farkı kontrol et.
+- Mağaza incelemesine göndermeden önce derleme TestFlight / kapalı testte cihazda açılıp yeni özellikler gözle doğrulanır.
+- Yayınlanan her sürümden sonra `store/SON-SURUM` güncellenir.
+
+### Pazarlama Defteri (Emre'nin kuralı, 14 Kasım 2026)
+Reklam, satış ve pazarlama üretmek kadar önemlidir. Panolar, mağaza sayfaları (ASO, görseller, tanıtım videosu, İngilizce sayfa), "Diğer oyunlarımız" çapraz tanıtımı, sosyal medya paketleri ve haftalık ölçüm tek yerde takip edilir: emreanduv/emreanduv-tamga-yolu `evren/PAZARLAMA.md` (Gelişim Defteri'nin kardeşi; telefondan takip sayfasının bağlantısı defterde). Bu üründe işe başlarken bu ürünün sütunundaki `⏳` pazarlama işlerine bak; yeni bir pazarlama işi ya da dersi olunca deftere satır ekle, uygulayınca `✓` yap, bilmediğini `?` bırak. Mağazaya, sosyal medyaya ya da bir hesaba giden son adım Emre'nindir.
+
+### Reklam panoları (Mr. Anduv! marka tutarlılığı)
+Herhangi bir oyunda/uygulamada reklam ya da reklam panosu (stadyum panosu, tabela, kayan şerit) varsa **yalnız Mr. Anduv! ortak pano seti** kullanılır. Kaynak: emreanduv/kaptan-mecit `km3/veri/takimlar.json` → `"panolar"` (Champion Battle Manager ile aynı). Aynı metinler, aynı zemin/yazı renkleri; dönen panolarda 7 saniyede bir değişim (`(i*5 + tur*3) % n`). Başka marka, kurum ya da uydurma marka yok. Listeye yeni oyun/hesap eklenince önce kaynak listeye eklenir, sonra bütün repolarda güncellenir.
+
+### Klasik kumanda (Gameboy modu) standardı — Emre'nin onayladığı ölçü (Kurt Yolu 1.3.5, 11 Kasım 2026)
+Klasik kumanda her oyuna konmaz: yalnız yakıştığı oyunlarda (yön + iki tuşla oynanan aksiyon/macera/spor oyunları; karar Claude'un, Emre'nin onayıyla). Konduğu her oyunda bu tarif uygulanır. **Klasik kumandalı oyunlar listesi:** Tamga Yolu, Kurt Yolu, Tulpar, Legend Heads (Kafa Topu), Topçular, Gökalp (Emre onayı, 13 Kas 2026), Ayaz (Emre onayı, 1 Ara 2026). **Kaptan Mecit'te yok** (Emre, 11 Kas 2026: denendi; futbolda iyi bir oyun deneyimi vermedi ve ekranı küçülttü, sahada dokunmatik ideal — 11 kişilik futbol oyunlarına klasik kumanda konmaz). Yeni bir oyun eklenecekse önce Emre sorulur, sonra bu liste bütün bu repolarda güncellenir. Kendi kumandasını sıfırdan yazma; en son çalışan sürümü kopyala: Phaser oyunlarında emreanduv/kurt-yolu `src/kumanda.js` (+ `src/theme.js` gbGenislik), DOM/canvas oyunlarında emreanduv/legend-heads `www/kumanda.js`.
+
+**Ölçü (dik ekran):**
+- Oyun ekranı altın/tema çerçevenin içine **boşluksuz** oturur: içeride siyah bant yok, çerçeve ekranın iki kenarına yapışık (kenar payı ≈6 px, çerçeve iç payı ≈7 px, ince çift halka).
+- Çerçeve saatin/çentiğin hemen altından başlar (güvenli alan + ≈6 px), kumandanın hemen üstünde biter; arada boş zemin kalmaz.
+- Kumanda altta kendi zemininde, ≈222–240 px yükseklik; yön haçı ≈130 px, A/B ≈66 px, MENÜ hapı, oyunun adı ve "Bir Mr. Anduv! yapımıdır.".
+- Boşluğu oyun alanını büyüterek kapat, çerçeveyi daraltarak değil: oyunun görüş alanı (genişlik/yükseklik) kumandanın üstünde kalan kutunun oranına göre seçilir (Kurt Yolu: genişlik 360–480; Legend Heads: sahne oranı serbest, kamera izler). Karakterler küçülmez, daha fazla alan görünür.
+- Kutunun ölçüsü telefonun gerçek ölçüsüyle (güvenli alan dahil) yerleşim oturduktan sonra hesaplanır ve cihazda saklanır; açılıştaki tahminden farklıysa oyun ana menüdeyken bir kez yeniden kurulur. iPhone açılışın ilk anında güvenli alanı 0 bildirebilir.
+
+**Kurallar:**
+- Yerleşim JS ile piksel olarak; `vh`, `cqw/cqh` ve dolguya güvenilmez (WebKit'te taşma). Güvenli alan ölçüm kutusuyla `env(safe-area-inset-*)`'ten okunur; döndürme/yeniden boyutlanmada birkaç kez yeniden ölçülür.
+- Oklar CSS üçgen (ya da `&#xFE0E;`); iPhone ◀ ▶'yı emojiye çeviriyor.
+- Yan ekranda: yön haçı solda, A/B sağda, oyun ortada tam yükseklikte; paneller ≈150–190 px.
+- Odak çerçevesi kamera kaymasını ve düğmenin kendi boyunu hesaba katar. Menülerde yön tuşları gezer, A basar, B geri, MENÜ mola. Bluetooth oyun kolu (Gamepad API) ve klavye her modda çalışır.
+- Ayar varsayılan olarak kapalı, Ayarlar'dan açılır; ipucu kartı. Klasik kumanda kapalıyken oyunun desteklemediği yönde "telefonu çevir ya da klasik kumandayı aç" perdesi.
+- Her oyunun kabuğu kendi temasında (renk, yazı, logo).
+
+### Mr. Anduv! evreni ve kaynak kuralları (Emre'nin kuralı, 11 Kasım 2026)
+Bütün oyun ve uygulamalar tek bir evrende yaşar: **Türk / Türk-İslam kaynağı → oyun, çizim, çizgi film → yeniden kaynağa dönen içerik.** Merkezde para değil karakter ve hikâye durur; her ürün ötekinin kapısıdır.
+- **Tek kaynak:** emreanduv/emreanduv-tamga-yolu `evren/EVREN.md` (zaman çizgisi, ortak karakterler, kaynaklar, saygı kuralları). Hayvan/yaratık listesi aynı repoda `src/veri.js` → `YARATIK` (ad, renk, Bitig yazısı; çizimler `src/cizimler*.js`). Yeni karakter, yaratık ya da hikâye önce evren kitabına yazılır, sonra oyuna girer.
+- **Ortak karakterler** (Dede Korkut, Temür ve Bozbörü, Tulpar, Keloğlan, Tepegöz, Yelbegen, Karakoncolos, Albastı…) her oyunda aynı ad, görünüş ve kişilikle yer alır. Yeni içerikte "bu karakter başka hangi oyunda yaşayabilir?" diye bakılır.
+- **Kaynak:** Yazılı kaynağı olan destan, yazıt, eser, halk inancı, gerçek tarih ve yerli hayvan/yer. Uydurma "eski Türk inancı" yok; tarihî bilgi doğrulanır.
+- **Saygı:** Peygamberimiz, ehl-i beyt ve sahabe tasvir edilmez (yüz, beden, ses taklidi yok). Kutsal varlık, mekân ve eşya (Burak, Kâbe, Kur'an, mescit) dövüşmez, yakalanmaz, satılmaz, hasar görmez; gerekirse adı anılmadan ışık ya da his olarak yer alır (örnek: Tamga Yolu 1923. basamak gecesindeki ışık). Ayet/hadis uydurulmaz, değiştirilmez. Tanrı ve kutsal sayılan varlıklar beden olarak çizilmez. Efsane efsane, tarih tarih olarak sunulur; tarihî kişiler karikatürleştirilmez; karşı taraf aşağılanmaz. Dış efsaneler yalnız konuk/rakip olarak, saygıyla.
+- **Yer seçimi (Emre, 17 Kas 2026):** Dünya, bölüm, harita ve arka plan seçerken önce Türkiye'nin güzellikleri (Kapadokya, Pamukkale, Van Gölü, Karadeniz yaylaları, Ağrı Dağı, Nemrut, Salda…), sonra Türk yurtları, Türk cumhuriyetleri ve Türk devletlerinin toprakları (Ötüken, Altay, Tanrı Dağları ve Isık Göl, Hazar kıyısı…). Coğrafya gerçeğe uygun çizilir. Ayrıntı: evren kitabı 4b.
+- **Tema yazıyla söylenmez, hissettirilir.** İmza her yerde: 1923 ve "Bir Mr. Anduv! yapımıdır.".
+- **Şiar:** Türk tarihi, Türk kültürü, Türk-İslam sentezi (iç belge; oyunda yazmaz).
+- **Kendiliğinden yönet:** Claude bu mantığı Emre sormadan uygular. Evren kitabındaki "Seçim mantığı" altı kapısına (destan hayvanları, bugünün yerli simgeleri ör. Malaklı, yaşayan efsaneler ör. Van Gölü Canavarı, halk inançları, endemik doğa, ışıkla anılan kutsal) bakarak her oyunda ve her büyük sürümde yeni öneriler getirir, uyanları ekler, evren kitabının "Fikir defteri"ni günceller. Dinî hassasiyeti olan ya da tartışmalı öneri önce Emre'ye sorulur.
+
+### Klavye: WASD + oklar (Emre'nin kuralı, 14 Kasım 2026)
+FIFA nesli W-A-S-D'ye alışkın; bütün oyun ve uygulamalarda klavye bu alışkanlığa göre kurulur.
+- **W A S D, ok tuşlarıyla aynı işi yapar** (yukarı/sol/aşağı/sağ); oklar kalır. Tuş `e.code` ile okunur (`KeyW`, `KeyA`…): Caps Lock'ta, Türkçe F/Q ve AZERTY klavyede aynı yerdeki tuş çalışır. `e.key === 'a'` yazılmaz.
+- Ortak düzen: **Boşluk** ana eylem (vur/atla/ateş/ileri), **Enter** onay, **Esc / P** mola-geri, **Shift** hassas/koşu, **Q / E** ikinci eylemler (güç, etkileşim), **1–9** seçenek/birlik. Oyun bunlardan birini başka işe kullanıyorsa yardım ekranında yazılır.
+- Klavyesiz oyun bırakılmaz: tıkla-gez oyunlarında da WASD ile yürüme, E/Boşluk ile yakındaki şeye dokunma olur (örnek: Kırmızı Yalı `www/js/motor.js` "Klavye (WASD + oklar)").
+- Yardım / "Nasıl Oynanır" ekranında tuşlar Türkçe ve İngilizce yazılır. Gelişim Defteri G43.
+
+### Ses koruyucu (Emre'nin kuralı, 22 Kasım 2026; bütün oyun ve uygulamalar)
+Uygulama arka plana gidip (başka uygulama, bildirim, kilit ekranı, arama) geri gelince ses kaybolmaz; kapatıp açmak gerekmez. Üç parça, her üründe ilk işte konur ve yayın kontrolünde aranır (kaynak hep emreanduv/kervan-yolu, dosyalar birebir kopyalanır):
+- `ses-kurtarici.js` (v3) web kökünde, `index.html` `<head>`'inde **bütün betiklerden önce**: sayfadaki bütün AudioContext'leri (Phaser, Howler dahil) kayda alır; görünürlük/odak/Capacitor appStateChange/ilk dokunuşta birkaç kez `resume()` + sessiz dürtme, duran `<audio>/<video>`'yu sürdürür, `window.sesKurtar()` verir. İsteğe bağlı `SesKurtarici.yenidenKur(fn)`.
+- iOS `AppDelegate.swift`: dosya sonundaki `SesKoruyucu` sınıfı (`didFinishLaunching`'te `SesKoruyucu.shared.baslat()`). **Bildirimle** çalışır (didBecomeActive/willEnterForeground/kesinti bitişi/medya sıfırlanması), çünkü SceneDelegate kullanan uygulamada `applicationDidBecomeActive` hiç çağrılmaz. `AVAudioSession` `.playback` + `.mixWithOthers`, `setActive(true)`, sonra bütün sahnelerdeki Capacitor web görünümüne `window.sesKurtar()`.
+- Android `MainActivity`: `onResume`'da `webView.onResume()` + `resumeTimers()` + `window.sesKurtar()` (250 ms ve 1 sn).
+- Masaüstü (Electron) ve VR (Quest tarayıcı) aynı `ses-kurtarici.js` ile. Gelişim Defteri G90.
+
+### Ekran uyanık kalsın (Emre'nin kuralı, 17 Kasım 2026)
+Oyun/uygulama açıkken ekran, dokunulmadı diye kararmaz (CBM'de maç izlerken kapanıyordu). iOS `AppDelegate.swift`: `application.isIdleTimerDisabled = true` (açılışta ve `applicationDidBecomeActive`); Android `MainActivity`: `FLAG_KEEP_SCREEN_ON`; masaüstü (Electron): `powerSaveBlocker.start('prevent-display-sleep')`; web/VR: `navigator.wakeLock` (index.html sonundaki küçük betik); Godot: `keep_screen_on` varsayılan açık, kapatılmaz. Yeni her üründe ilk işte konur. Gelişim Defteri G75.
+
+### Kayıt eşitleme: kaldığın yerden devam (Emre'nin kuralı, 21 Kasım 2026)
+Telefon değişince ya da iPhone, iPad, Mac arasında geçince oyunlar ve uygulamalar kaldığı yerden devam eder; hiçbir kayıt "çöp olmaz". Sunucu ve üyelik yok: kayıt kullanıcının kendi iCloud hesabında (iCloud anahtar-değer deposu, 1 MB'a kadar) durur.
+- Kurulum tek komut: emreanduv/malazgirt-akincilari `araclar/esitle_kur.py <uygulama kökü>` (esitle.js'i sayfaların başına koyar; iOS'a "Esitle" eklentisi, App.entitlements, pbxproj ve ios iş akışına "Eşitleme yetkisi arşive işlenir" adımı). Ortak dosya `www/esitle.js` oradadır; değişince bütün repolara yeniden kurulur.
+- App ID'de iCloud yeteneği açık olmalı (emreanduv/legend-heads `asc-icloud.yml`, girdi: virgülle bundle kimlikleri); yoksa dışa aktarım durur. Yeni ürün açılınca ilk işte yapılır.
+- Varsayılan: localStorage'daki bütün kayıtlar eşitlenir; cihaza özgü olanlar (kumanda ölçüsü, VR görünüşü, ekran) `ESITLE_HARIC` ile dışarıda kalır. En son değişen kazanır; ilk eşitlemede çakışırsa daha uzun (daha ilerlemiş) kayıt kalır, öteki `anahtar·eski` olarak saklanır. "Verilerimi sil" iCloud'daki kopyayı da siler.
+- Android: `android:allowBackup="true"` (Google yedeği) açık kalır. Steam: Steam Cloud (Steamworks ayarı Emre'nin). Kayıt 1 MB'ı aşarsa (CBM kariyeri) iCloud Belgeler'e geçilir.
+- Gizlilik politikasında "Cihazlar arası kayıt" paragrafı (TR + EN) bulunur. Gelişim Defteri G84.
+
+### Oyunun dünyasından bildirim (Emre'nin kuralı, 28 Kasım 2026; bütün oyun ve uygulamalar)
+Kervan Yolu'nun "İç Anadolu: temel betonu dökülecek. Ankraj kafesi gecikirse beton ekibi boşa bekler. Yük seni bekliyor." bildirimi örnek alınır: her oyun ve uygulama, kapandıktan sonra **kendi dünyasından** kısa, gerçekçi haberler bırakır. Gelişim Defteri G109.
+- Yerel bildirim (`@capacitor/local-notifications`); sunucu, hesap, bildirim kimliği yok, veri gönderilmez. Ortak çekirdek birebir kopyalanır: emreanduv/kervan-yolu `www/bildirim-ortak.js` (`BildirimOrtak.kur({...})`). Oyuna özgü metinler ayrı bir paket dosyasında (`bildirim-paket.js`).
+- Uygulama arka plana gidince 1, 3 ve 6 gün sonrası için üç haber planlanır; öne gelince bekleyenler silinir. Günde en çok bir, yalnız akşamüstü/öğlen saatleri.
+- Metinler oyunun sesiyle ve dünyasından (karakter, yer, olay); TR + EN. Reklam, "seni özledik", "geri dön" yalvarması, sahte aciliyet ya da para teklifi yok. Kutsal ve dinî konular bildirime konmaz. Uygulamalarda karşılığı işe yarar hatırlatmadır (Yaşam Rehberi, Nutuk Salonu, Denge'deki gibi).
+- İzin **açılışta ya da oyunun ortasında sorulmaz**: başarı anında (puan sorusunun bağlandığı yerde) `BildirimOrtak.basari()` çağrılır, ikinci başarıdan sonra bir kez kibarca sorulur. Ayarlar'da "Bildirimler" aç/kapa satırı her zaman vardır (çekirdek kendisi ekler). "Verilerimi sil" planlananları da iptal eder.
+- Bildirime dokununca mümkünse o habere bağlı iş açılır (Kervan Yolu: o yük tipinde acil sefer, +%25 prim).
+- Gizlilik politikasında (vitrindeki kopya dahil) "Bildirimler" paragrafı (TR + EN) bulunur. Yayın öncesi kontrol `bildirim-ortak.js`'i arar.
+
+### Fiyat kuralı (Emre'nin kuralı, 30 Kasım 2026)
+Yaşam Rehberi ve Nutuk Salonu hariç her ürünün fiyatı **1,99 $**'dır: mağazadan ücretsiz indirilir, oyun içinde tek seferlik **Tam Sürüm** (1,99 $) ile açılır. Raporlarda, mesajlarda ve notlarda "fiyat 0" ya da "ücretsiz oyun" denmez; "1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm)" yazılır. Yaşam Rehberi ve Nutuk Salonu tamamen ücretsizdir, Tam Sürüm kilidi yoktur.
+
+### Repolar public (Emre'nin kararı, 29 Kasım 2026)
+- **Bütün repolar public.** Emre: "Önce Allah rızası için, sonra kendi markamın ve ülkemin bilinirliği için yapıyorum; mesele 2 dolar değil." Kodun açık olmasıyla Tam Sürüm kilidinin atlanabileceği ve oyunun kopyalanabileceği bilinerek kabul edildi. Yeni oyun/uygulama reposu ilk günden public açılır. (28 Kasım'daki "repolar private" kuralının yerine geçer.)
+- Public olduğu için repoya **asla** sır girmez: imza anahtarı (.jks/.keystore/.p8/.p12), şifre, .env, API anahtarı, service account, imza şifresi dosyası. Bunlar GitHub Secrets'ta ya da Emre'nin Mac'inde (Belgeler/<ürün>/imza-anahtari) durur. Her commit öncesi `git diff --cached` sır gözüyle okunur; şüpheli bir şey girdiyse geçmişten de temizlenir ve anahtar yenilenir.
+- `pull_request_target` / `issue_comment` tetikleyicili iş akışı yazılmaz (dışarıdan gelen PR sırlara erişmesin).
+- Kişisel veri en aza indirilir: test kullanıcılarının e-postaları gibi bilgiler mümkünse GitHub Secrets'tan okunur.
+- Mağazalara (App Store, Google Play, Meta, Steam) verilen gizlilik/destek/pazarlama bağlantısı yine vitrin adresidir: `emreanduv.github.io/<ürün-adı>/…`; `github.com/emreanduv/<repo>/…` verilmez.
+- Public repolarda GitHub Actions (standart koşucular) ücretsizdir; Actions bütçesi derdi kalmaz.

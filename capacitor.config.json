@@ -1,0 +1,13 @@
+{
+  "appId": "com.anduv.ayazkopru",
+  "appName": "Ayaz",
+  "webDir": "www",
+  "backgroundColor": "#07090f",
+  "android": {
+    "backgroundColor": "#07090f"
+  },
+  "ios": {
+    "backgroundColor": "#07090f",
+    "contentInset": "never"
+  }
+}

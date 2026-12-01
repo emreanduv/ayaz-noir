@@ -1,0 +1,109 @@
+name: iOS (App Store Connect / TestFlight)
+# Tetik: store/TETIK-IOS dosyası değişince (main) ya da elle. Sonuç günlüğü "ci-ios" dalına yazılır.
+on:
+  push:
+    branches: [main]
+    paths: ['store/TETIK-IOS']
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Sürüm adı (ör. 1.0.0)"
+        default: ""
+permissions:
+  contents: write
+env:
+  ASC_KEY_ID: DJSHKK6T3P
+  ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+  APPLE_TEAM_ID: 4UFRQ97N4C
+  BUNDLE_ID: com.anduv.ayazkopru
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürüm
+        run: |
+          V="${{ inputs.version_name }}"; [ -z "$V" ] && V=$(node -p "require('./package.json').version")
+          echo "SURUM=$V" >> $GITHUB_ENV; echo "YAPI=$((100 + ${{ github.run_number }}))" >> $GITHUB_ENV
+          mkdir -p $RUNNER_TEMP/ci; echo "surum $V yapi $((100 + ${{ github.run_number }}))" > $RUNNER_TEMP/ci/ozet.txt
+      - name: Yayın öncesi kontrol (main dalı, özellikler eksiksiz, sürüm geri gitmiyor)
+        run: bash araclar/yayin-kontrol.sh 2>&1 | tee $RUNNER_TEMP/ci/kontrol.log; exit ${PIPESTATUS[0]}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Xcode 26 seç
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: App Store Connect anahtarı
+        env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s' "$P8" > ~/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8
+          pip3 install --quiet --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install --quiet pyjwt cryptography
+      - name: iCloud yeteneği (kayıt eşitleme) App ID'de açık mı
+        run: |
+          python3 araclar/asc_icloud.py "$BUNDLE_ID" 2>&1 | tee -a $RUNNER_TEMP/ci/ozet.txt && echo "ICLOUD=1" >> $GITHUB_ENV || echo "iCloud yeteneği açılamadı; eşitleme yetkisi bu derlemede atlanır" | tee -a $RUNNER_TEMP/ci/ozet.txt
+      - name: Arşivle
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/Ayaz.xcarchive \
+            DEVELOPMENT_TEAM=${{ env.APPLE_TEAM_ID }} CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION=$SURUM CURRENT_PROJECT_VERSION=$YAPI \
+            archive > $RUNNER_TEMP/ci/arsiv.log 2>&1 || {
+              grep -E 'error:|error |No Account|No profiles|requires a provisioning|bundle identifier' $RUNNER_TEMP/ci/arsiv.log | sort -u | head -15 | while IFS= read -r l; do echo "::error::$l"; done
+              tail -5 $RUNNER_TEMP/ci/arsiv.log | while IFS= read -r l; do echo "::warning::$l"; done
+              exit 1; }
+          tail -3 $RUNNER_TEMP/ci/arsiv.log
+      - name: Eşitleme yetkisi (iCloud anahtar-değer deposu) arşive işlenir
+        if: env.ICLOUD == '1'
+        run: |
+          APP=$(ls -d $RUNNER_TEMP/*.xcarchive/Products/Applications/*.app | head -1)
+          BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          cat > "$APP/archived-expanded-entitlements.xcent" <<X
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>application-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$BID</string>
+            <key>com.apple.developer.team-identifier</key><string>${{ env.APPLE_TEAM_ID }}</string>
+            <key>com.apple.developer.ubiquity-kvstore-identifier</key><string>${{ env.APPLE_TEAM_ID }}.$BID</string>
+          </dict></plist>
+          X
+          codesign -f -s - --entitlements "$APP/archived-expanded-entitlements.xcent" "$APP"
+      - name: App Store Connect'e yükle
+        run: |
+          cat > $RUNNER_TEMP/export.plist <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${{ env.APPLE_TEAM_ID }}</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/Ayaz.xcarchive \
+            -exportOptionsPlist $RUNNER_TEMP/export.plist -exportPath $RUNNER_TEMP/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8 \
+            -authenticationKeyID ${{ env.ASC_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ env.ASC_ISSUER_ID }} > $RUNNER_TEMP/ci/export.log 2>&1 || {
+              grep -iE 'error|fail|No App|not found|provision|certificate' $RUNNER_TEMP/ci/export.log | sort -u | head -20 | while IFS= read -r l; do echo "::error::$l"; done
+              tail -8 $RUNNER_TEMP/ci/export.log | while IFS= read -r l; do echo "::warning::$l"; done
+              exit 1; }
+          tail -3 $RUNNER_TEMP/ci/export.log
+          echo "yuklendi $SURUM ($YAPI)" >> $RUNNER_TEMP/ci/ozet.txt
+      - name: TestFlight (iç grup + testçiler)
+        continue-on-error: true
+        run: python3 araclar/asc_testflight.py 2>&1 | tee $RUNNER_TEMP/ci/testflight.log
+      - name: Sonuç günlüğü (ci-ios dalı)
+        if: always()
+        run: |
+          cd $RUNNER_TEMP/ci && echo "${{ job.status }} $(date -u)" >> ozet.txt
+          git init -q . && git checkout -q -b ci-ios && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "ios ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-ios
