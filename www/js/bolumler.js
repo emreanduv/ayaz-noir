@@ -87,8 +87,8 @@ function bolumSerbest(){const o=4;const L=Lv(64,20+o,{id:'S',bg:'galata',dis:tru
  F(L,4,16+o,59,19+o,'#','cati');
  F(L,8,12+o,18,15+o,'#','cati');F(L,26,13+o,35,15+o,'#','cati');F(L,44,11+o,55,15+o,'#','cati');
  F(L,12,9+o,12,11+o,'#','tugla');F(L,50,8+o,50,10+o,'#','tugla');F(L,31,10+o,31,12+o,'#','tugla');
- F(L,19,9+o,25,9+o,'=');F(L,36,9+o,43,9+o,'=');F(L,4,8+o,7,8+o,'=');F(L,56,7+o,59,7+o,'=');
- F(L,20,6+o,24,6+o,'o');F(L,38,5+o,42,5+o,'o');
+ F(L,19,13+o,25,13+o,'=');F(L,36,13+o,43,13+o,'=');F(L,4,12+o,7,12+o,'=');F(L,56,10+o,59,10+o,'=');
+ F(L,20,10+o,24,10+o,'o');F(L,38,9+o,42,9+o,'o');F(L,19,8+o,25,8+o,'=');F(L,37,7+o,43,7+o,'=');
  L.deco.push({k:'lamba',x:px(22),y:py(16+o)},{k:'lamba',x:px(40),y:py(16+o)},{k:'kasa',x:px(6),y:py(16+o),kar:true},{k:'pano',x:px(27),y:py(13+o)-24,w:60,h:18,i:0},{k:'kasa',x:px(57),y:py(16+o),kar:true});
  L.lights.push({x:px(22)+6,y:py(16+o)-48,r:90,koni:true,renk:'255,214,150'},{x:px(40)+6,y:py(16+o)-48,r:90,koni:true,renk:'255,214,150'},{x:px(32),y:py(4+o),r:200,a:0.3});
  L.cikis=null;L.dogus=[[6,o],[16,o],[28,o],[40,o],[50,o],[58,o],[5,15+o],[58,15+o]];

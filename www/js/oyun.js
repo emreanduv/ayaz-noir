@@ -164,8 +164,8 @@ function oyuncu(dt){const p=pl,aP=inp.a&&!prevA,bH=inp.b,qP=inp.q&&!prevQ,eP=inp
   if(inp.down){const zem=tile(Math.floor(p.x/T),Math.floor((p.y+2)/T));
    if(p.onGround&&(zem==='='||zem==='H')){p.drop=0.25;p.y+=2;p.onGround=false;}
    else if(!p.diveUsed||p.onGround){dalis(p,yon||p.f);}}
-  else if(p.onGround){p.vy=-282;p.onGround=false;p.jumped=true;SFX.zipla();toz(p.x,p.y,4,'kar');}}
- if(!inp.a&&p.vy<-120)p.vy=-120;
+  else if(p.onGround){p.vy=-320;p.onGround=false;p.jumped=true;SFX.zipla();toz(p.x,p.y,4,'kar');}}
+ if(!inp.a&&p.vy<-140)p.vy=-140;
  p.drop=Math.max(0,p.drop-dt);
  const wasGround=p.onGround,ovy=p.vy;
  moveX(p,p.vx*dt);gravity(p,dt);
@@ -173,7 +173,9 @@ function oyuncu(dt){const p=pl,aP=inp.a&&!prevA,bH=inp.b,qP=inp.q&&!prevQ,eP=inp
  // tutunma kontrolü: kenar ve kanca
  if(!p.onGround&&p.grabCd<=0){
   const hy=p.y-p.h;
-  if(inp.up){for(let dx=-6;dx<=6;dx+=6){const tx=Math.floor((p.x+dx)/T),ty=Math.floor((hy-6)/T);for(const yy of[ty,ty+1]){if(tile(tx,yy)==='o'){const ky=yy*T+4;if(Math.abs(hy-ky)<11){p.hang={k:'kanca',y:ky};p.y=ky+26;p.vx=0;p.vy=0;p.h=26;p.diveUsed=false;SFX.zipla();return;}}}}}
+  if(inp.up||p.vy>=0){for(let dx=-6;dx<=6;dx+=6){const tx=Math.floor((p.x+dx)/T),ty=Math.floor((hy-6)/T);for(const yy of[ty-1,ty,ty+1]){if(tile(tx,yy)==='o'){const ky=yy*T+4;if(Math.abs(hy-ky)<15){p.hang={k:'kanca',y:ky};p.y=ky+26;p.vx=0;p.vy=0;p.h=26;p.diveUsed=false;SFX.zipla();return;}}}}}
+  {const ttx=Math.floor(p.x/T);for(const ty of[Math.floor((hy-4)/T),Math.floor((hy+6)/T)]){const top=ty*T;
+    if(tile(ttx,ty)==='='&&hy-top>-8&&hy-top<14&&(p.vy>-80||inp.up)){p.hang={k:'kenar',tx:ttx,ty,top,ince:true};p.y=top+26;p.vx=0;p.vy=0;p.h=26;p.diveUsed=false;if(!seen('tutun'))showTip('tutun');return;}}}
   if(p.vy>-60&&(yon===p.f||inp.up)){const fx=p.x+p.f*(p.hw+2),tx=Math.floor(fx/T);
    for(const ty of[Math.floor((hy)/T),Math.floor((hy+8)/T)]){const top=ty*T;
     if(tile(tx,ty)==='#'&&tile(tx,ty-1)!=='#'&&tile(Math.floor(p.x/T),ty-1)!=='#'&&tile(Math.floor(p.x/T),ty)!=='#'&&hy-top>-6&&hy-top<10){
@@ -187,10 +189,11 @@ function dalis(p,f){p.f=f;p.dive=true;p.diveUsed=true;p.vx=175*f;p.vy=p.onGround
  if(p.slow>8&&!slowOn){slowOn=true;p.slowDive=true;p.slow-=10;SFX.agir();}
  markSeen('atlayis');}
 function hangUpdate(p,dt,aP){const H=p.hang;p.an='hang';p.vx=0;p.vy=0;
- if(p.climb>0){p.climb-=dt;p.an='climb';if(p.climb<=0){p.hang=null;p.x=H.tx*T+(p.f>0?6:T-6);p.y=H.top;p.onGround=true;}return;}
+ if(p.climb>0){p.climb-=dt;p.an='climb';if(p.climb<=0){p.hang=null;if(!H.ince)p.x=H.tx*T+(p.f>0?6:T-6);p.y=H.top;p.onGround=true;}return;}
  if(H.k==='kanca'){const yon=(inp.right?1:0)-(inp.left?1:0);if(yon){const nx=p.x+yon*42*dt;if(tile(Math.floor(nx/T),Math.floor((H.y-1)/T))==='o'||tile(Math.floor(nx/T),Math.floor((H.y+3)/T))==='o'){p.x=nx;p.f=yon;}}
   if(aP){p.hang=null;p.vy=-250;p.grabCd=0.25;SFX.zipla();return;}if(inp.down&&!prevD){p.hang=null;p.grabCd=0.3;return;}
   silahUpdate(p,dt,inp.b,false,true);return;}
+ if(H.ince){const yon=(inp.right?1:0)-(inp.left?1:0);if(yon){const nx=p.x+yon*42*dt;if(tile(Math.floor(nx/T),H.ty)==='='){p.x=nx;p.f=yon;H.tx=Math.floor(nx/T);}}}
  if(aP||(inp.up&&!prevU)){p.climb=0.24;SFX.zipla();return;}
  if(inp.down&&!prevD){p.hang=null;p.grabCd=0.35;p.y+=1;}}
 
