@@ -56,7 +56,7 @@ const SONGS={
  serbest:{bpm:100,ch:[['E2','G2','B2'],['C2','E2','G2'],['A2','C3','E3'],['B2','Ds3','Fs3']],
   mel:['E5','.','G5','.','Fs5','E5','.','B4','.','.','.','.','.','.','.','.','C5','.','E5','.','D5','C5','.','A4','.','.','B4','.','.','.','.','.'],dr:2,puls:true}};
 let musKey=null,musStep=0,musNext=0;
-function musicTick(){if(!ses()){return;}
+function musicTick(){if(!ses()||(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici.disMuzik())){return;}/* G140: Spotify/YouTube çalarken oyun müziği susar, efektler sürer */
  const k=state==='title'?'prolog':(lv?lv.muzik:null);if(!k||uiPaused()&&state!=='title'){return;}
  if(k!==musKey){musKey=k;musStep=0;musNext=AC.currentTime+.1;}
  const S=SONGS[k],st=60/S.bpm/2;if(musNext<AC.currentTime-.2)musNext=AC.currentTime+.02;
