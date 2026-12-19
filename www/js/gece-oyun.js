@@ -101,6 +101,8 @@ function geceBasla(n,cp){n=Math.max(1,Math.min(GECE_SON,n|0));
  if(L.sabah)karKur(16);
  lv.alarm=false;
  if(L.golge)golgeKur(L);
+ if(L.tren){L.tren.t=L.tren.per*0.5;L.tren.x=-9999;L.deco.push({k:'tren',on:true,T:L.tren,get x(){return this.T.x;},y:L.tren.y},{k:'trenIsik',x:L.tren.x0+20,y:L.tren.y-50,T:L.tren},{k:'trenIsik',x:L.tren.x1-20,y:L.tren.y-50,T:L.tren});}
+ if(L.aski)for(const A of L.aski){A.dus=false;A.vy=0;A.yy=A.y;A.indi=false;L.deco.push({k:'aski',on:true,A,get x(){return this.A.x;},get y(){return this.A.yy;}});}
  if(L.amac==='hedef'){lv.kosul=()=>ents.some(e=>e.kind==='hedef'&&e.tutuklu);lv.kosulMesaj=()=>t('g_hedefKel');}
  if(L.amac==='patron'){lv.kosul=()=>!ents.some(e=>e.boss&&!e.dead);lv.kosulMesaj=()=>t('g_patron')+': '+(ents.find(e=>e.boss)||{}).ad;}
  if(L.kabus||L.silahsiz&&!L.golge)pl.aim=1.1;
@@ -243,6 +245,8 @@ function geceEsya(it,p){if(it.k==='kilik'&&!lv.golge){p.kilik=it.tur;it.al=true;
 
 /* ---------- her kare ---------- */
 function geceTick(dt){if(!lv||!gStat)return;gStat.t+=dt;const L=lv;
+ if(L.tren)trenTick(L.tren,dt);
+ if(L.aski)for(const A of L.aski)askiTick(A,dt);
  if(L.golge){if(slowOn)slowOn=false;const S=L.sandikO;
   if(S.tasiyan){S.x=S.tasiyan.x-S.tasiyan.f*3;S.y=S.tasiyan.y-15;
    if(S.tasiyan.x>L.cikis.x-14){const b=S.tasiyan;S.tasiyan=null;S.yuklendi=true;b.hizK=1;b.ziplaK=1;S.x=L.kayik.x-4;S.y=L.kayik.y-4;SFX.kontrol();toast(t('g_yuklendi'));}}
@@ -477,3 +481,40 @@ BGS.eski={sky:['#0a0806','#1e1812','#3e3024'],layers:[
 /* ---------- mola düğmesi (Emre'nin kuralı G128): oyun sırasında her zaman görünür ---------- */
 on('bMola',()=>toggleMenu(true));
 setInterval(()=>{const b=$('bMola');if(!b)return;const goster=!!lv&&(state==='play'||state==='dead'||state==='comic')&&!uiPaused();if(b.hidden===goster)b.hidden=!goster;},200);
+
+/* ---------- 1.2: Tünel treni ---------- */
+const TREN_BOY=300,TREN_HIZ=300;
+function trenTick(T,dt){T.t-=dt;
+ if(T.t<=T.uyari&&T.t>0&&!T.korna){T.korna=true;SFX.siren();toast(LANG==='en'?'Train coming!':'Tren geliyor!');}
+ if(T.t<=0){if(T.x<-1000)T.x=T.x1+TREN_BOY/2+40;T.x-=TREN_HIZ*dt;shake=Math.max(shake,Math.abs(T.x-pl.x)<220?1.6:0);
+  if(T.x<T.x0-TREN_BOY/2-60){T.x=-9999;T.t=T.per;T.korna=false;}
+  const sol=T.x-TREN_BOY/2,sag=T.x+TREN_BOY/2;
+  const raydaMi=o=>o.y>=T.y-3&&o.x>sol-4&&o.x<sag+4;
+  if(pl&&pl.hp>0&&state==='play'&&raydaMi(pl)&&!pl.trenT){pl.trenT=1;oyuncuVur(45,-1);pl.vx=-160;pl.vy=-260;pl.onGround=false;}
+  for(const e of ents)if(!e.dead&&raydaMi(e)){e.hp=0;e.dead=true;e.deadT=0;e.vx=-220;e.vy=-200;e.st='dead';geceOldu(e);SFX.vurus();yazi(e.x,e.y-34,LANG==='en'?'Train!':'Tren!','#ffd27a');}}
+ if(pl&&pl.trenT){pl.trenT-=dt;if(pl.trenT<=0)pl.trenT=0;}}
+/* ---------- 1.3: vinçte asılı sandık ---------- */
+function geceMermi(m){if(mode!=='gece'||!lv||!lv.aski)return false;
+ for(const A of lv.aski){if(A.dus||A.indi)continue;if(Math.abs(m.x-A.x)<3.5&&m.y>A.ipY&&m.y<A.yy-12){A.dus=true;A.vy=0;SFX.sekme();slowOn=true;setTimeout(()=>{if(slowOn&&!pl.dive)slowOn=false;},900);return true;}}
+ return false;}
+function askiTick(A,dt){if(!A.dus||A.indi){if(!A.dus)A.yy=A.y+Math.sin(zt*1.3+A.x)*1.2;return;}
+ A.vy=Math.min(A.vy+900*dt,520);A.yy+=A.vy*dt;
+ const tx=Math.floor(A.x/T);let zemin=null;for(let ty=Math.floor((A.yy-2)/T);ty<lv.h;ty++){if(tile(tx,ty)==='#'){zemin=ty*T;break;}}
+ for(const e of ents)if(!e.dead&&Math.abs(e.x-A.x)<16&&A.yy>e.y-28&&A.yy<e.y+4){e.hp=0;e.dead=true;e.deadT=0;e.vx=Math.sign(e.x-A.x||1)*90;e.vy=-120;e.st='dead';geceOldu(e);yazi(e.x,e.y-34,'+','#ffd27a');}
+ if(zemin!==null&&A.yy>=zemin){A.yy=zemin;A.indi=true;const ty=zemin/T;F(lv,tx-1,ty-2,tx,ty-1,'#','ahsap');shake=Math.max(shake,6);SFX.pompali(0.9);toz(A.x,A.yy,14,'kar');
+  if(pl&&Math.abs(pl.x-A.x)<16&&pl.y>zemin-34)pl.y=zemin-32;}}
+Object.assign(TIPS.tr,{tren:'<b>Tren:</b> raylardan her birkaç saniyede bir tren geçer. Kırmızı ışık yanınca raydan çık: iskeleye, nişe ya da perona. Raydaki adamları tren süpürür.',
+ aski:'<b>Vinç:</b> sandığın ipini vur. Altındakilerin üstüne düşer, sonra üstüne çıkıp raflara atlayabilirsin.'});
+Object.assign(TIPS.en,{tren:'<b>Train:</b> a train runs along the tracks every few seconds. When the red light comes on, get off the rails: onto the gantry, into a niche or back to the platform. The train sweeps away anyone left on the tracks.',
+ aski:'<b>Crane:</b> shoot the rope. The crate drops on whoever is below, then you can climb on it and jump to the shelves.'});
+TIP_ORDER.push('tren','aski');
+const _drawDeco2=drawDeco;
+drawDeco=function(d,t){
+ if(d.k==='tren'){const T=d.T;if(T.x<-1000)return;g.save();g.scale(-1,1);for(let i=-1;i<=1;i++)drawVagon(-(T.x+i*100),T.y,t);g.restore();
+  glow(T.x-TREN_BOY/2,T.y-20,60,'255,240,200',0.7);return;}
+ if(d.k==='trenIsik'){const T=d.T;const yan=T.t<=T.uyari&&(zt*4|0)%2;rrect(d.x-3,d.y-6,6,12,1.5);fs('#1a1a1a',OL,0.4);circ(d.x,d.y-2.5,1.8);g.fillStyle=yan?'#ff3a2a':'#3a0e0a';g.fill();circ(d.x,d.y+2.5,1.8);g.fillStyle=!yan&&T.t>T.uyari?'#3aff6a':'#0e2a14';g.fill();if(yan)glow(d.x,d.y-2.5,14,'255,60,40',0.8);return;}
+ if(d.k==='aski'){const A=d.A,x=A.x,y=A.yy;if(!A.dus)ln(x,A.ipY,x,y-12,'#8a7a5a',0.9);else if(!A.indi)ln(x,A.ipY,x,A.ipY+10,'#8a7a5a',0.9);
+  rrect(x-4,A.ipY-2,8,4,1);fs('#3a3e46',OL,0.4);
+  rrect(x-14,y-12-14,28,26,1.5);fs(lg(0,y-26,0,y,['#7a5a34','#4a3218']),OL,0.5);ln(x-14,y-13,x+14,y-13,'rgba(0,0,0,.45)',0.7);ln(x-13,y-25,x+13,y-1,'rgba(0,0,0,.35)',0.7);ln(x-13,y-1,x+13,y-25,'rgba(0,0,0,.35)',0.7);
+  if(!A.indi)ln(x,y-26,x,y-12-14,'#8a7a5a',0.9);return;}
+ _drawDeco2(d,t);};

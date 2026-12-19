@@ -11,10 +11,10 @@ const GECE_SON=1923,GECE_UCRETSIZ=38; // 38 kuralı (Emre, 19 Aralık 2026; evre
 const HIK=[
  {k:'P',  n:10,  tr:'Bir Kar Gecesi',en:'A Snowy Night',el:'P'},
  {k:'1.1',n:110, tr:'Tünel',en:'The Tünel',el:'1.1'},
- {k:'1.2',n:180, tr:'Peronlar',en:'The Platforms',tur:'devriye',bg:'tunel',ic:true,pompali:true,
+ {k:'1.2',n:180, tr:'Peronlar',en:'The Platforms',tur:'devriye',bg:'tunel',ic:true,pompali:true,el:'1.2',
   a:['Rüstem\'in adamları Tünel hattına yayılmıştı. Selim\'in kanı daha kurumamıştı.','Rüstem\'s men had spread along the Tünel line. Selim\'s blood had not yet dried.'],
   z:['Peronun sonunda bir sandık etiketi buldum: Karaköy, antrepo 7.','At the end of the platform I found a crate label: Karaköy, warehouse 7.']},
- {k:'1.3',n:260, tr:'Antrepo',en:'The Warehouse',tur:'devriye',bg:'karakoy',ic:true,
+ {k:'1.3',n:260, tr:'Antrepo',en:'The Warehouse',tur:'devriye',bg:'karakoy',ic:true,el:'1.3',
   a:['Antrepo 7. Kar sandıklarla geliyordu, liman suyu kadar soğuk.','Warehouse 7. Kar came in crates, as cold as the harbour water.'],
   z:['Ferhat arka kapıdan kaçtı. Çatılara doğru koşuyordu.','Ferhat ran out the back door, heading for the rooftops.']},
  {k:'1.4',n:330, tr:'Galata Damları',en:'Galata Rooftops',tur:'kovalama',bg:'galata',kacak:'Ferhat',
@@ -134,7 +134,8 @@ function geceKur(n){const h=HIK_N[n];
  if(h&&h.el==='1.1'){const L=bolum11();L.geceN=n;L.tur='hikaye';return L;}
  const tur=geceTur(n);const r=G_r(n,1);
  let L;
- if(tur==='golge')L=uretGolge(n,r,h);
+ if(h&&h.el==='1.2')L=bolum12();else if(h&&h.el==='1.3')L=bolum13();
+ else if(tur==='golge')L=uretGolge(n,r,h);
  else if(tur==='patron')L=uretPatron(n,r,h);
  else if(tur==='kovalama')L=uretKovalama(n,r,h);
  else if(tur==='kabus')L=uretKabus(n,r,h);
@@ -338,3 +339,59 @@ function uretFinal(n,r,h){
 /* ---------- hikâye bölümlerinin çizgi roman sayfaları ---------- */
 HIK.forEach(hk=>{if(hk.a)COMIC['GH'+hk.k+'a']=[[{s:hk.tur==='golge'?'siyah':'skyline',tr:hk.a[0],en:hk.a[1]}]];
  if(hk.z)COMIC['GH'+hk.k+'z']=[[{s:hk.k==='E'?'beyaz':'siyah',tr:hk.z[0],en:hk.z[1]}]];});
+
+/* =====================================================================
+   ELLE ÇİZİLMİŞ HİKÂYE BÖLÜMLERİ
+   ===================================================================== */
+/* 1.2 Peronlar: Tünel hattı. Her 9 saniyede bir tren geçer; rayda kalan ezilir.
+   An: trenin geldiğini gören adamları raya çek, iskeleye çık, tren onları süpürsün. */
+function bolum12(){const L=Lv(156,22,{id:'1.2',bg:'tunel',dis:false,karanlik:'rgba(4,5,10,.58)',ufuk:224,muzik:'tunel',mat:'beton',baslangic:[3,14]});
+ F(L,0,0,155,5,'#','beton');F(L,0,6,0,21,'#','beton');F(L,155,6,155,21,'#','beton');
+ // ilk peron, ray çukuru, karşı peron
+ F(L,1,14,40,21,'#','karo');F(L,41,17,112,21,'#','demir');F(L,113,14,154,21,'#','karo');
+ L.rooms.push([1,6,40,13,'karo'],[41,6,112,16,'beton'],[113,6,154,13,'karo']);
+ // ray: bakım iskelesi + merdiven, boru (kanca), nişler
+ F(L,55,11,75,11,'=');F(L,54,11,54,16,'H');F(L,77,11,92,11,'o');
+ F(L,47,15,49,16,'#','beton');F(L,99,15,102,16,'#','beton');F(L,108,15,110,16,'#','beton');
+ // perondan inen basamak
+ F(L,41,15,42,15,'=');F(L,111,15,112,15,'=');
+ for(let lx=6;lx<40;lx+=9)L.lights.push({x:px(lx),y:py(6)+2,r:84,renk:'255,214,160',sallan:lx===24});
+ for(let lx=46;lx<112;lx+=12)L.lights.push({x:px(lx),y:py(6)+2,r:70,renk:'255,200,140',titre:lx===70});
+ for(let lx=117;lx<154;lx+=9)L.lights.push({x:px(lx),y:py(6)+2,r:84,renk:'255,214,160'});
+ L.deco.push({k:'tabela',x:px(10),y:py(9),s:'PERON 1'},{k:'pano',x:px(18),y:py(8),w:60,h:18,i:7},{k:'kasa',x:px(33),y:py(14)},
+  {k:'tabela',x:px(120),y:py(9),s:'PERON 2'},{k:'gisesi',x:px(140),y:py(14)},{k:'pano',x:px(126),y:py(8),w:60,h:18,i:0},{k:'kasa',x:px(118),y:py(14)});
+ L.ents.push({t:'serseri',x:24,y:14,v:0},{t:'serseri',x:33,y:14,v:1},
+  {t:'serseri',x:52,y:17,v:2},{t:'serseri',x:64,y:11,v:0},{t:'serseri',x:72,y:11,v:1},{t:'serseri',x:86,y:17,v:2},{t:'serseri',x:96,y:17,v:0},
+  {t:'serseri',x:120,y:14,v:1},{t:'kabadayi',x:131,y:14,v:0},{t:'serseri',x:138,y:14,v:2},{t:'kabadayi',x:147,y:14,v:0});
+ L.items.push({k:'pompali',x:px(48),y:py(15)},{k:'cay',x:px(60),y:py(11)},{k:'cay',x:px(100),y:py(15)},{k:'cay',x:px(125),y:py(14)});
+ L.cps.push({x:3,y:14,gizli:true},{x:56,y:11},{x:114,y:14});
+ L.tips.push({x:38,k:'tren'},{x:52,k:'merdiven'},{x:76,k:'kanca'});
+ L.tren={x0:px(41),x1:px(113),y:py(17),per:9,t:4.5,uyari:2};
+ L.deco.push({k:'kapi',x:px(151),y:py(14)});L.cikis={x:px(151),y:py(14)};
+ return L;}
+
+/* 1.3 Antrepo: Karaköy limanında depo. Tavandan vinçle asılı sandıklar.
+   An: ipi vur, sandık altındaki adamların üstüne düşsün, sonra üstüne çıkıp rafa atla. */
+function bolum13(){const L=Lv(164,22,{id:'1.3',bg:'karakoy',dis:true,karanlik:'rgba(5,7,16,.56)',ufuk:224,muzik:'tunel',mat:'kaldirim',baslangic:[3,15]});
+ F(L,0,15,163,21,'#','kaldirim');F(L,0,0,0,21,'#','tas');F(L,163,0,163,21,'#','tugla');
+ // depo: tavan, arka duvar, raflar
+ F(L,20,0,150,3,'#','tugla');F(L,20,4,20,10,'#','tugla');L.rooms.push([21,4,150,14,'beton']);
+ F(L,26,11,40,11,'=');F(L,44,8,54,8,'=');F(L,30,7,38,7,'=');F(L,84,11,100,11,'=');F(L,90,7,108,7,'=');F(L,126,11,140,11,'=');F(L,134,7,146,7,'=');
+ F(L,41,11,41,14,'H');F(L,101,11,101,14,'H');F(L,141,11,141,14,'H');
+ F(L,58,13,60,14,'#','ahsap');F(L,112,13,114,14,'#','ahsap');
+ for(let lx=24;lx<150;lx+=10)L.lights.push({x:px(lx),y:py(4)+2,r:76,renk:'255,210,150',sallan:lx%30===4,titre:lx===84});
+ L.lights.push({x:px(6)+6,y:py(15)-48,r:90,koni:true,renk:'255,214,150'});
+ L.deco.push({k:'lamba',x:px(6),y:py(15),kp:true},{k:'tabela',x:px(13),y:py(11),s:'ANTREPO 7'},{k:'pano',x:px(2),y:py(7),w:56,h:17,i:11});
+ for(const kx of[24,27,46,50,78,81,104,118,121,144,148])L.deco.push({k:'kasa',x:px(kx),y:py(15),kar:false});
+ // vinçte asılı sandıklar (ip vurulunca düşer)
+ L.aski=[{x:px(70),y:py(9),ipY:py(4),en:2},{x:px(124),y:py(9),ipY:py(4),en:2}];
+ L.ents.push({t:'serseri',x:30,y:15,v:0},{t:'serseri',x:36,y:11,v:1},{t:'serseri',x:48,y:8,v:2},
+  {t:'serseri',x:67,y:15,v:0},{t:'kabadayi',x:70,y:15,v:0},{t:'serseri',x:73,y:15,v:1},
+  {t:'serseri',x:94,y:11,v:2},{t:'serseri',x:100,y:7,v:0},
+  {t:'serseri',x:121,y:15,v:1},{t:'kabadayi',x:125,y:15,v:0},{t:'serseri',x:128,y:15,v:2},
+  {t:'serseri',x:138,y:7,v:0},{t:'serseri',x:145,y:15,v:1});
+ L.items.push({k:'cay',x:px(34),y:py(7)},{k:'fisek',x:px(52),y:py(8)},{k:'cay',x:px(96),y:py(7)},{k:'cay',x:px(130),y:py(11)});
+ L.cps.push({x:3,y:15,gizli:true},{x:56,y:15},{x:110,y:15});
+ L.tips.push({x:58,k:'aski'});
+ L.deco.push({k:'kapi',x:px(156),y:py(15)});L.cikis={x:px(156),y:py(15)};
+ return L;}

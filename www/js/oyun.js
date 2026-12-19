@@ -5,7 +5,7 @@
    ===================================================================== */
 'use strict';
 let state='title',mode='story',lv=null,lvIdx=0,pl=null,ents=[],mermi=[],parts=[],items=[],dlights=[];
-let cam={x:0,y:0,sx:0},zt=0,shake=0,ts=1,slowOn=false,cpAt=null,cpCay=0,comicQ=null,deadT=0,endT=0;
+let vurusDur=0,cam={x:0,y:0,sx:0},zt=0,shake=0,ts=1,slowOn=false,cpAt=null,cpCay=0,comicQ=null,deadT=0,endT=0;
 let free={wave:0,score:0,next:0,kills:0,bestShown:false,goal:false};
 const DT=1/60;
 
@@ -25,7 +25,8 @@ function osc(type,f,t0,a,d,v,slide,bus){if(!ses())return;const o=AC.createOscill
 function noise(t0,d,v,ft,f,q=1,bus){if(!ses())return;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),gn=AC.createGain();s.buffer=NOISE;fl.type=ft;fl.frequency.value=f;fl.Q.value=q;env(gn,t0,.003,d,v);s.connect(fl);fl.connect(gn);gn.connect(bus||sfxBus);s.start(t0,Math.random());s.stop(t0+d+.05);}
 function tone(f,d,type='square',v=.1,slide=0,delay=0){if(!ses())return;osc(type,f,AC.currentTime+delay,.005,d,v,slide?f+slide:0);}
 const SFX={
- tabanca(v=1){if(!ses())return;const t0=AC.currentTime;noise(t0,.14,.5*v,'bandpass',1500,.8);noise(t0,.05,.35*v,'highpass',4000);osc('sine',150,t0,.002,.16,.5*v,45);},
+ tabanca(v=1){if(!ses())return;const t0=AC.currentTime;noise(t0,.14,.5*v,'bandpass',1500,.8);noise(t0,.05,.35*v,'highpass',4000);osc('sine',150,t0,.002,.16,.5*v,45);noise(t0,.22,.42*v,'lowpass',420,.7);osc('sine',72,t0,.002,.2,.55*v,38);noise(t0+.03,.5,.06*v,'bandpass',900,.5);},
+ kovan(){if(!ses())return;const t0=AC.currentTime;const f=2900+Math.random()*900;osc('triangle',f,t0,.001,.05,.035);osc('triangle',f*1.5,t0+.04,.001,.04,.02);},
  pompali(v=1){if(!ses())return;const t0=AC.currentTime;noise(t0,.3,.6*v,'lowpass',2200);noise(t0,.08,.4*v,'highpass',3000);osc('sine',110,t0,.002,.28,.6*v,35);noise(t0+.32,.04,.2*v,'bandpass',2500,4);noise(t0+.42,.04,.2*v,'bandpass',1800,4);},
  dusman(v){if(!ses())return;const t0=AC.currentTime;noise(t0,.12,.32*v,'bandpass',1100,.9);osc('sine',130,t0,.002,.12,.3*v,50);},
  sekme(){if(!ses())return;osc('sine',2600+Math.random()*900,AC.currentTime,.002,.13,.06,800);},
@@ -223,7 +224,7 @@ function silahUpdate(p,dt,bH,yatik,asili){
   const dx=Math.cos(p.aim)*p.f,dy=Math.sin(p.aim),L=sh?13:8;const mx=ox+dx*L,my=oy+dy*L;
   if(sh){for(let i=0;i<6;i++){const a=p.aim+(Math.random()-0.5)*0.36;mermiAt(mx,my,Math.cos(a)*p.f*480,Math.sin(a)*480,'p',1,0.3);}p.fisek--;p.atesCd=0.75;SFX.pompali();shake=Math.max(shake,4);
    if(!p.onGround&&!p.dive){p.vx-=p.f*40;}if(p.fisek<=0){p.sil='tabanca';toast(t('reload'));}}
-  else{mermiAt(mx,my,dx*560,dy*560,'p',1,0.9);p.sarjor--;p.atesCd=0.24;SFX.tabanca();shake=Math.max(shake,1.5);if(p.sarjor<=0){p.dolum=0.9;SFX.sarjor();}}
+  else{mermiAt(mx,my,dx*560,dy*560,'p',1,0.9);p.sarjor--;p.atesCd=0.24;SFX.tabanca();shake=Math.max(shake,1.8);cam.x-=p.f*1.6;if(p.sarjor<=0){p.dolum=0.9;SFX.sarjor();}}
   p.ates=0.06;dlights.push({x:mx,y:my,r:sh?110:80,renk:'255,200,120',life:0.07});
   // kovan
   parts.push({k:'kovan',x:p.x,y:oy,vx:-p.f*(30+Math.random()*30),vy:-80-Math.random()*40,life:1.2,rot:0});
@@ -254,6 +255,7 @@ function dusman(e,dt){
   else if(e.st==='aim'){e.vx=0;e.an='idle';e.aimT-=dt;if(e.aimT<=0){dusmanAtes(e);e.burst--;if(e.burst>0)e.aimT=0.24;else{e.st='cool';e.stT=0.9+Math.random()*0.7;e.crouch=(Math.random()<0.35)?e.stT:0;}}}
   else if(e.st==='cool'){e.vx=0;e.an=e.crouch>0?'crouch':'idle';e.crouch=Math.max(0,e.crouch-dt);if(e.stT<=0)e.st='alert',e.stT=0.1;}}
  if(e.vx&&!zeminVar(e.x+Math.sign(e.vx)*(e.hw+2),e.y))e.vx=0;
+ if(e.itme){if(zeminVar(e.x+Math.sign(e.itme)*(e.hw+2),e.y))moveX(e,e.itme*dt);e.itme*=0.86;if(Math.abs(e.itme)<4)e.itme=0;}
  moveX(e,e.vx*dt);e.vy=Math.min(e.vy+860*dt,430);moveY(e,e.vy*dt);
  if(e.y>lv.h*T+40){e.dead=true;e.hp=0;}}
 function dusmanAtes(e){const sh=e.kind==='kabadayi';const dx=Math.cos(e.aim)*e.f,dy=Math.sin(e.aim);const L=sh?12:7.5;const mx=e.x+0.5*e.f+dx*(8+L),my=e.y-21.2+dy*(8+L);
@@ -262,6 +264,8 @@ function dusmanAtes(e){const sh=e.kind==='kabadayi';const dx=Math.cos(e.aim)*e.f
  e.ates=0.07;const d=Math.abs(e.x-pl.x);SFX.dusman(Math.max(0.25,1-d/300));dlights.push({x:mx,y:my,r:70,renk:'255,190,110',life:0.07});}
 function dusmanVur(e,m){if(e.dead)return;if(e.ozel&&window.geceVurus&&geceVurus(e,m))return;e.hp-=m.dmg;e.flash=0.08;e.uyan=true;if(e.st==='idle'){e.st='alert';e.stT=0.2;}
  SFX.vurus();for(let i=0;i<5;i++)parts.push({k:'sis',x:m.x,y:m.y,vx:Math.sign(m.vx)*(20+Math.random()*50),vy:(Math.random()-0.6)*50,life:0.5,r:1+Math.random()});
+ for(let i=0;i<7;i++)parts.push({k:'kar',x:m.x,y:m.y,vx:Math.sign(m.vx)*(40+Math.random()*90),vy:-30-Math.random()*70,life:0.6+Math.random()*0.3,r:0.6+Math.random()*0.9});
+ if(!e.boss&&e.hp>0){e.itme=Math.sign(m.vx)*85;if(e.onGround)e.vy=-45;}vurusDur=Math.max(vurusDur,e.hp<=0?0.09:0.045);shake=Math.max(shake,e.hp<=0?3.5:2);
  pl.slow=Math.min(100,pl.slow+2);
  if(e.hp<=0){e.dead=true;e.deadT=0;if(window.geceOldu)geceOldu(e);e.vx=Math.sign(m.vx)*(slowOn?90:60);e.vy=-90;e.st='dead';pl.slow=Math.min(100,pl.slow+12);
   if(mode==='free'){const b=100*(1+(slowOn?1:0)+(pl.dive?1:0));free.score+=b;free.kills++;yazi(e.x,e.y-34,'+'+b,slowOn||pl.dive?'#ffd27a':'#e9eef3');}
@@ -270,6 +274,7 @@ function dusmanVur(e,m){if(e.dead)return;if(e.ozel&&window.geceVurus&&geceVurus(
 /* ---------- mermiler, parçacıklar ---------- */
 function mermiler(dt){for(const m of mermi){m.iz.push([m.x,m.y]);if(m.iz.length>(slowOn?14:5))m.iz.shift();m.x+=m.vx*dt;m.y+=m.vy*dt;m.life-=dt;
   if(solidAt(m.x,m.y)){m.life=0;kivilcim(m.x-Math.sign(m.vx)*2,m.y);if(Math.random()<0.3)SFX.sekme();continue;}
+  if(m.own==='p'&&window.geceMermi&&geceMermi(m)){m.life=0;continue;}
   if(m.own==='p'){for(const e of ents){if(e.dead)continue;const top=e.y-(e.crouch>0?16:e.h);if(Math.abs(m.x-e.x)<e.hw+2&&m.y>top&&m.y<e.y){dusmanVur(e,m);m.life=0;break;}}}
   else if(pl.hp>0&&state==='play'){const p=pl;let top=p.y-p.h,bot=p.y;if(p.dive){top=p.y-12;}if(p.prone>0){top=p.y-7;}if(p.hang)top=p.y-26;
    if(Math.abs(m.x-p.x)<p.hw+1&&m.y>top&&m.y<bot){m.life=0;oyuncuVur(m.dmg,m.vx);}}}
@@ -283,7 +288,7 @@ function kivilcim(x,y){for(let i=0;i<5;i++)parts.push({k:'kivilcim',x,y,vx:(Math
 function toz(x,y,n,k){for(let i=0;i<n;i++)parts.push({k,x:x+(Math.random()-0.5)*8,y:y-1,vx:(Math.random()-0.5)*50,vy:-Math.random()*40,life:0.4+Math.random()*0.3,r:0.8+Math.random()});}
 function yazi(x,y,s,c){parts.push({k:'yazi',x,y,vx:0,vy:-20,life:1.1,s,c});}
 function parcaciklar(dt){for(const q of parts){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;
-  if(q.k==='kovan'){q.vy+=600*dt;q.rot+=dt*20;if(solidAt(q.x,q.y)){q.y-=2;q.vy*=-0.4;q.vx*=0.6;}}
+  if(q.k==='kovan'){q.vy+=600*dt;q.rot+=dt*20;if(solidAt(q.x,q.y)){q.y-=2;q.vy*=-0.4;q.vx*=0.6;if(!q.cin&&Math.abs(q.vy)>20){q.cin=1;if(Math.random()<0.7)SFX.kovan();}}}
   else if(q.k==='kivilcim')q.vy+=300*dt;else if(q.k==='kar'){q.vy+=80*dt;q.vx*=0.95;}else if(q.k==='sis'){q.vx*=0.92;q.vy*=0.92;}}
  parts=parts.filter(q=>q.life>0);for(const L of dlights)L.life-=dt;dlights=dlights.filter(L=>L.life>0);}
 
@@ -341,6 +346,7 @@ function update(){zt+=DT;
   const p=S.sayfa[S.i];if(p&&p.some(x=>x.s==='siren')&&!S.sirenCal){S.sirenCal=1;SFX.siren();}return;}
  if(state==='title'){return;}
  if(!lv)return;
+ if(vurusDur>0&&state==='play'){vurusDur-=DT;kameraGuncelle();shake=Math.max(0,shake-DT*20);return;}
  const hedefTs=slowOn?0.32:1;ts+=(hedefTs-ts)*0.15;
  const wdt=DT*ts,pdt=DT*(slowOn?Math.max(ts,0.62):1);
  if(slowOn&&(zt*60|0)%40===0)SFX.kalp();

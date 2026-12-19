@@ -257,7 +257,7 @@ function guvenli(){if(!prob){prob=document.createElement('div');prob.style.cssTe
  const c=getComputedStyle(prob),n=v=>parseFloat(v)||0;return{ust:n(c.paddingTop),sag:n(c.paddingRight),alt:n(c.paddingBottom),sol:n(c.paddingLeft)};}
 const yer=(el,o)=>{for(const p of['left','right','top','bottom','transform'])el.style[p]=o[p]??'';};
 // görüş alanı: yatayda yükseklik 184, dikeyde genişlik 256; boşluk oyun alanını büyüterek kapanır
-function setView(bw,bh){if(bw<10||bh<10)return;let w,h;if(bh/bw>=184/256){w=256;h=Math.min(440,Math.round(256*bh/bw));}else{h=184;w=Math.min(440,Math.round(184*bw/bh));}
+function setView(bw,bh){if(bw<10||bh<10)return;let w,h;if(bh/bw>=184/224){w=224;h=Math.min(400,Math.round(224*bh/bw));}else{h=184;w=Math.min(440,Math.round(184*bw/bh));}
  if(w!==W||h!==VH){W=w;VH=h;cv.width=W*SC;cv.height=VH*SC;try{localStorage.setItem('ayaz_kutu',JSON.stringify([W,VH]));}catch(e){}if(typeof gorusDegisti==='function')gorusDegisti();}}
 function yerles(){const fr=$('frame'),vw=innerWidth,vh=innerHeight,g=guvenli();
  const kum=dokunmatik();if(kum&&!kabuk)kabuk=kabukKur();if(kabuk)kabuk.hidden=!kum;
