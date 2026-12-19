@@ -12,7 +12,7 @@ let save={sound:true,shake:true,unlocked:1,best:0,tam:false,rh:[],done:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KAYIT)||'{}'));}catch(e){}
 if(!Array.isArray(save.rh))save.rh=[];
 function persist(){try{localStorage.setItem(KAYIT,JSON.stringify(save));}catch(e){}}
-const APP_VER='1.1.1';
+const APP_VER='1.2.0';
 const $=id=>document.getElementById(id);
 
 /* ---------- bölüm listesi (Senaryo Kitabı: Prolog + 1. Kısım) ---------- */
@@ -195,7 +195,7 @@ const kaynak={pad:{},klavye:{},kol:{}};let onceki={},odak=null,kumandaIzi=false;
 function aktifKap(){for(const id of OVS){if(id==='coach'){if(coachOn&&vis('coach'))return $('coach');continue;}if(vis(id))return $(id);}return null;}
 const gorunur=el=>!!el&&!el.hidden&&el.offsetParent!==null&&el.getBoundingClientRect().width>0;
 const dugmeler=kap=>[...kap.querySelectorAll('button:not([disabled])')].filter(gorunur);
-const VARS='#tBuy,#coachOk,#lTr,#bFree,#pRes,#setOk,#hOk,#wGo,#rLater,#selList button';
+const VARS='#tBuy,#coachOk,#lTr,#bFree,#pRes,#setOk,#hOk,#wGo,#rLater,#selList .gson,#selList button';
 function varsayilan(kap){const l=dugmeler(kap);for(const q of VARS.split(',')){const b=l.find(x=>x.matches(q));if(b)return b;}return l[0]||null;}
 const GERI={ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
 function odakla(b){document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));odak=b;if(b&&kumandaIzi){b.classList.add('tp-odak');try{b.scrollIntoView({block:'nearest'});}catch(e){}}}

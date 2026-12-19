@@ -2,7 +2,7 @@
 
 - Uygulama adı: **Ayaz** · ana ekran adı: Ayaz
 - Paket / Bundle ID: `com.anduv.ayazkopru` (App Store Connect kaydı "Ayaz", ID 6841216037; Unreal denemesiyle aynı kayıt)
-- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm `com.anduv.ayaz.tamsurum`); Prolog + 1.1–1.3 serbest
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm `com.anduv.ayaz.tamsurum`); Prolog (Gece Yolu 1–100) serbest
 - Gizlilik: https://emreanduv.github.io/ayaz-noir/gizlilik.html
 - Metinlerin tamamı: `store/asc-metadata.json` (TR + EN)
 

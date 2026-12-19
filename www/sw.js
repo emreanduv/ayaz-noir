@@ -1,6 +1,6 @@
 // Ayaz çevrimdışı önbelleği: bir kez internetle açıldıktan sonra oyun uçakta da oynanır.
-const SURUM='ayaz-v1';
-const DOSYALAR=['./','index.html','manifest.webmanifest','ikon-512.png','pano.js','js/kabuk.js','js/cizim.js','js/sahne.js','js/bolumler.js','js/oyun.js','ses-kurtarici.js','titresim.js','esitle.js','bildirim-ortak.js','bildirim-paket.js',
+const SURUM='ayaz-v2';
+const DOSYALAR=['./','index.html','manifest.webmanifest','ikon-512.png','pano.js','js/kabuk.js','js/cizim.js','js/sahne.js','js/bolumler.js','js/gece.js','js/oyun.js','js/gece-oyun.js','ses-kurtarici.js','titresim.js','esitle.js','bildirim-ortak.js','bildirim-paket.js',
  'fonts/bungee-latin-400-normal.woff2','fonts/bungee-latin-ext-400-normal.woff2',
  'fonts/rubik-latin-500-normal.woff2','fonts/rubik-latin-800-normal.woff2','fonts/rubik-latin-ext-500-normal.woff2','fonts/rubik-latin-ext-800-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SURUM).then(c=>Promise.all(DOSYALAR.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()));});

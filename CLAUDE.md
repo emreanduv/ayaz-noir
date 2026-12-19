@@ -4,7 +4,9 @@
 Önce 2B oyun baştan sona doğar; sonra 2.5B, en son Unreal 3B (emreanduv/ayaz-unreal, şimdilik duraklatıldı).
 
 - Yapı: Capacitor 8, `www/index.html` (katmanlar) + `www/js/kabuk.js` (kayıt, dil, Tam Sürüm, katmanlar, giriş, klasik kumanda, yerleşim), `cizim.js` (karakterler, eşyalar, karolar), `sahne.js` (arka planlar, ışık haritası, kar, çizgi roman kareleri), `bolumler.js` (haritalar, çizgi roman metinleri), `oyun.js` (ses, fizik, yapay zekâ, döngü).
-- Bundle ID `com.anduv.ayazkopru` (App Store Connect "Ayaz", 6841216037); Tam Sürüm ürünü `com.anduv.ayaz.tamsurum`; Prolog + 1.1–1.3 serbest (`TAM_SINIR=4`).
+- Bundle ID `com.anduv.ayazkopru` (App Store Connect "Ayaz", 6841216037); Tam Sürüm ürünü `com.anduv.ayaz.tamsurum`; Gece Yolu'nda Prolog (1–100) serbest (`GECE_UCRETSIZ=100`).
+- **Gece Yolu (1923 bölüm, 1.2.0):** `www/js/gece.js` bölüm numarasını türe/semte/tohuma çevirir ve bölümü üretir (Devriye, Operasyon, Gölge Birliği, patron, kovalama, kâbus, final; 26 hikâye bölümü `HIK` listesinde, P ve 1.1 elle çizilmiş); `www/js/gece-oyun.js` oynanış (görüş konisi, kılık, kelepçe, sessiz bayıltma, ekip geçişi), kişiler, yeni arka planlar (halic, levent, eski), müzik ve liste. Ritim ve sayılar Senaryo Kitabı'ndaki "1923 Bölüm: Dört Ustanın Dersi" bölümündedir; değişiklik önce kitaba.
+- Erişilebilirlik denetimi: 1923 bölümün hepsi kurulur ve başlangıçtan çıkışa (Operasyon'da hedefe, Gölge'de sandığa) erişilir; denetim betiği `araclar/gece-erisim.cjs` (`node araclar/gece-erisim.cjs`), yayın kontrolünde çalışır.
 - Derleme: `store/TETIK-IOS` değişince `.github/workflows/ios.yml` (macos-latest) → TestFlight; günlük `ci-ios` dalında.
 - Nişan: otomatik nişan açık; Emre "yumuşat" diyene kadar yumuşatılmaz.
 - Karakterler ve olaylar Senaryo Kitabı'ndan; yeni bölüm önce kitaba, sonra `bolumler.js`'e.

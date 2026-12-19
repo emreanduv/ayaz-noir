@@ -12,6 +12,8 @@ kontrol www/index.html 'id="bShare"' 'Arkadaşına öner'
 kontrol www/index.html 'id="setRate"' 'Puan ver (Ayarlar)'
 kontrol www/index.html 'id="setFeed"' 'Bize yaz (Ayarlar)'
 kontrol www/index.html 'id="setErase"' 'Verilerimi sil (Ayarlar)'
+kontrol www/index.html 'id="bMola"' 'Mola düğmesi (G128)'
+kontrol www/js "visibilitychange',()=>{if(document.hidden" 'Arka planda kendiliğinden mola (G128)'
 kontrol www/js 'function coachTick' 'Rehber (ipucu kartları)'
 kontrol www/js 'InAppReview' 'Uygulama içi puan'
 kontrol www/js 'tp-kabuk' 'Klasik kumanda (Kurt Yolu ölçüsü)'
@@ -32,4 +34,5 @@ if python3 araclar/turkce-yazi-kontrol.py www; then :; else hata=1; fi
 if grep -q 'ses-kurtarici.js' www/index.html && grep -q 'W.sesKurtar = later' www/ses-kurtarici.js && grep -q 'SesKoruyucu.shared.baslat' ios/App/App/AppDelegate.swift; then echo "✓ ses koruyucu (JS + iOS)"; else echo "::error::Ses koruyucu eksik (ses-kurtarici.js, AppDelegate SesKoruyucu)"; hata=1; fi
 # Tanımsız isim (10 Aralık 2026; Malazgirt dersi: 8 Aralık'ta silinen bir tanım 696 bölümü açılmaz yapmıştı, node --check görmez)
 if bash araclar/tanimsiz-denetimi.sh www; then echo "✓ tanımsız isim yok"; else echo "::error::Tanımsız isim var (araclar/tanimsiz-denetimi.sh)"; HATA=1; hata=1; fi
+if node araclar/gece-erisim.cjs >/tmp/gece-erisim.txt; then echo "✓ Gece Yolu: 1923 bölümün hepsine erişilir"; else cat /tmp/gece-erisim.txt; echo "::error::Gece Yolu erişilebilirlik denetimi (araclar/gece-erisim.cjs)"; hata=1; fi
 [ $hata -eq 0 ] && echo "Yayın kontrolü geçti." || { echo "Yayın kontrolü BAŞARISIZ — derleme durduruldu."; exit 1; }
