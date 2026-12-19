@@ -62,7 +62,7 @@ en:{subtitle:'That night the snow fell silent on Istanbul.',free:'Free: Galata R
 const TIPS={
 tr:{kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> ateş`,
  tutun:'<b>Tutun:</b> yüksek bir duvara ya da tahtaya zıpla (<b>'+AR_U+'</b> basılı), Ayaz kenarına tutunur. <b>'+AR_U+'</b> ya da <b>A</b>: çık · <b>'+AR_D+'</b>: bırak.',
- ates:'<b>B</b> ateş. <b>'+AR_U+' + B</b>: çapraz yukarı · <b>'+AR_D+'</b>: çömel, kurşunun altından geç. Nişan düşmana kendiliğinden kilitlenir.',
+ ates:'<b>B</b> ateş. <b>'+AR_U+' + B</b>: çapraz yukarı · <b>'+AR_D+' + yön + B</b>: çapraz aşağı (havada yalnız <b>'+AR_D+'</b>) · <b>'+AR_D+'</b>: çömel, kurşunun altından geç. Nişan düşmana kendiliğinden kilitlenir.',
  atlayis:'<b>Atlayış:</b> <b>'+AR_D+' + A</b>. Ayaz yana atılır, zaman yavaşlar, havadayken <b>B</b> ile ateş et. Klavyede <b>Q</b>: ağır çekim aç/kapa.',
  cay:'<b>Çay:</b> sağlığın azalınca Ayaz kendiliğinden bir bardak içer (en çok 8). Klavyede <b>E</b> ile istediğin an.',
  merdiven:'<b>Merdiven:</b> önünde dur, <b>'+AR_U+'</b> / <b>'+AR_D+'</b> ile tırman.',
@@ -74,7 +74,7 @@ tr:{kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: dah
  serbest:'<b>Serbest:</b> Galata damlarında dalga dalga gelen adamlara karşı dayan. Ağır çekimde ve atlayışta vuruş iki kat puan.'},
 en:{kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · <b>B</b> shoot`,
  tutun:'<b>Grab:</b> jump at a high wall or a plank (hold <b>'+AR_U+'</b>) and Ayaz grabs the edge. <b>'+AR_U+'</b> or <b>A</b>: climb · <b>'+AR_D+'</b>: let go.',
- ates:'<b>B</b> shoots. <b>'+AR_U+' + B</b>: aim up diagonally · <b>'+AR_D+'</b>: crouch under bullets. Aim locks onto enemies on its own.',
+ ates:'<b>B</b> shoots. <b>'+AR_U+' + B</b>: aim up diagonally · <b>'+AR_D+' + direction + B</b>: aim down diagonally (in the air just <b>'+AR_D+'</b>) · <b>'+AR_D+'</b>: crouch under bullets. Aim locks onto enemies on its own.',
  atlayis:'<b>Shootdodge:</b> <b>'+AR_D+' + A</b>. Ayaz dives sideways, time slows down, shoot with <b>B</b> in the air. Keyboard <b>Q</b>: toggle slow-mo.',
  cay:'<b>Tea:</b> when your health runs low Ayaz drinks a glass on his own (carry up to 8). Keyboard <b>E</b> drinks any time.',
  merdiven:'<b>Ladder:</b> stand in front, climb with <b>'+AR_U+'</b> / <b>'+AR_D+'</b>.',

@@ -159,6 +159,7 @@ function oyuncu(dt){const p=pl,aP=inp.a&&!prevA,bH=inp.b,qP=inp.q&&!prevQ,eP=inp
  const hiz=92,ivme=p.onGround?900:520;
  if(!p.crouch){if(yon){p.vx+=yon*ivme*dt;p.vx=Math.max(-hiz,Math.min(hiz,p.vx));if(!p.atesHold)p.f=yon;}else{const s=Math.sign(p.vx);p.vx-=s*Math.min(Math.abs(p.vx),(p.onGround?1000:260)*dt);}}
  if(yon&&p.onGround&&!p.atesHold)p.f=yon;
+ if(p.crouch&&yon)p.f=yon;
  // zıpla, in, atlayış
  if(aP){
   if(inp.down){const zem=tile(Math.floor(p.x/T),Math.floor((p.y+2)/T));
@@ -206,7 +207,10 @@ function silahUpdate(p,dt,bH,yatik,asili){
  if(p.dolum>0){p.dolum-=dt*(slowOn?2.2:1);if(p.dolum<=0){p.sarjor=12;}}
  const sh=p.sil==='pompali';
  let ox=p.x+p.f*3,oy=p.y-(p.crouch?13:20.5);if(yatik){oy=p.y-(p.dive?9:3);ox=p.x+p.f*6;}if(asili)oy=p.y-16;
- const taban=(inp.up&&!yatik&&!asili)?-0.72:(yatik&&inp.down?0.3:0);
+ const yonT=(inp.right?1:0)-(inp.left?1:0);
+ // çapraz aşağı: havadayken ↓, yerde ↓ + yön (çömelip aşağıdaki kata ateş)
+ const asagiCapraz=inp.down&&!asili&&!p.ladder&&(yatik||!p.onGround||yonT!==0);
+ const taban=(inp.up&&!yatik&&!asili)?-0.72:(asagiCapraz?(yatik?0.45:0.62):0);
  const h=hedefBul(p,ox,oy,taban);const hedefAci=h?Math.max(-1.25,Math.min(1.1,h.a)):taban;
  p.aim+=(hedefAci-p.aim)*Math.min(1,dt*22);
  p.atesHold=bH;
