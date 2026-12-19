@@ -127,7 +127,7 @@ let tamSonra=null,tamVaz=null,tamFiyat='';
 async function tamFiyatOku(){if(!satisVar()||!NP())return'';try{const r=await NP().getProducts({productIdentifiers:[TAM_URUN],productType:'inapp'});return(r&&r.products&&r.products[0]&&r.products[0].priceString)||'';}catch(e){return'';}}
 async function tamSatinAl(){if(!NP())return false;try{const r=await NP().purchaseProduct({productIdentifier:TAM_URUN,productType:'inapp',quantity:1});if(r&&r.transactionId){tamAc('satin');return true;}}catch(e){}return false;}
 async function tamGeriYukle(){if(!NP())return false;try{try{await NP().restorePurchases();}catch(e){}const r=await NP().getPurchases({productType:'inapp'});const v=((r&&r.purchases)||[]).some(p=>p.productIdentifier===TAM_URUN&&(p.purchaseState===undefined||p.purchaseState==='PURCHASED'||p.purchaseState==='1'||p.purchaseState===1));if(v){tamAc('geri-yukle');return true;}}catch(e){}return false;}
-function tamEkrani(sonra,bolumSonu,vazgec){tamSonra=sonra||null;tamVaz=vazgec||null;$('tamTxt').textContent=bolumSonu?t('tamTxtEnd'):t('tamTxt');$('tBuy').textContent=t('tamBuy')+(tamFiyat?' · '+tamFiyat:'');show('ovTam');
+function tamEkrani(sonra,bolumSonu,vazgec){tamSonra=sonra||null;tamVaz=vazgec||null;$('tamTxt').textContent=bolumSonu?t('tamTxtEnd').replace('{n}',save.sinir38||38):t('tamTxt');$('tBuy').textContent=t('tamBuy')+(tamFiyat?' · '+tamFiyat:'');show('ovTam');
  tamFiyatOku().then(p=>{if(p){tamFiyat=p;$('tBuy').textContent=t('tamBuy')+' · '+p;}});}
 function tamKapat(acildi){hide('ovTam');const s=tamSonra,v=tamVaz;tamSonra=null;tamVaz=null;if(acildi&&s)s();else if(!acildi&&v)v();}
 const canRate=()=>native&&!isQuest&&!!(CAP.Plugins&&CAP.Plugins.InAppReview);

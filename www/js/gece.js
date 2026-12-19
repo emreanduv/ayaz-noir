@@ -5,7 +5,7 @@
    Bölüm numarasıyla tohumlanır: 47. bölüm herkes için 47. bölümdür.
    ===================================================================== */
 'use strict';
-const GECE_SON=1923,GECE_UCRETSIZ=100;
+const GECE_SON=1923,GECE_UCRETSIZ=38; // 38 kuralı (Emre, 19 Aralık 2026; evren kitabı 15, Gelişim Defteri G146)
 
 /* ---------- hikâye bölümleri (kitaptaki 26 bölüm) ---------- */
 const HIK=[

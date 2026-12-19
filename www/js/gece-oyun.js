@@ -8,6 +8,10 @@ let geceNo=0,gStat=null,gEkip=null,gAktif=0,gFail=null,gPortre=[],gListeScroll=-
 save.gece=Object.assign({acik:1,son:1,y:{}},save.gece||{});
 if(save.done&&save.done[0])save.gece.acik=Math.max(save.gece.acik,11);
 if(save.done&&save.done[1])save.gece.acik=Math.max(save.gece.acik,111);
+/* 38 kuralı: yeni oyuncuya ilk 38 bölüm ücretsiz; 38'i çoktan geçmiş, Tam Sürüm'ü almamış oyuncu bulunduğu yerin
+   üstündeki ilk 38 katına kadar sürer (40 → 76, 80 → 114). Sınır bir kez hesaplanır, kayda yazılır, sonra büyümez. */
+if(!save.sinir38){const h=save.gece.acik;save.sinir38=h>GECE_UCRETSIZ?GECE_UCRETSIZ*(Math.floor(h/GECE_UCRETSIZ)+1):GECE_UCRETSIZ;persist();}
+const geceKilit=n=>n>save.sinir38&&!tamMi();
 
 /* ---------- metinler ---------- */
 Object.assign(L10.tr,{story:'Gece Yolu',storyAlt:'Kaldığın yer: Bölüm {c}',g_gece:'Gece',g_kalan:'1923\'e {k} bölüm daha',
@@ -20,7 +24,7 @@ Object.assign(L10.tr,{story:'Gece Yolu',storyAlt:'Kaldığın yer: Bölüm {c}',
  g_sandik:'Sandık',g_sandikDepo:'depoda',g_sandikTas:'Bekir taşıyor',g_sandikKayik:'kayıkta',g_ekipEksik:'Kayığa herkes gelmeli: {k}',g_sandikYok:'Önce cephane sandığı kayığa',
  g_kilitHilmi:'Bu kilidi Telgrafçı Hilmi açar',g_kirikBekir:'Bu kapıyı Hamal Bekir kırar',g_sandikBekir:'Sandığı Hamal Bekir taşır',g_dikkat:'"Şurada bir yaralı var!"',g_dikkatSaadet:'Nöbetçinin dikkatini Hemşire Saadet dağıtır',
  g_kilitAcildi:'Kilit açıldı',g_kapiKirildi:'Kapı açıldı',g_sec:'Sıradaki',g_yuklendi:'Sandık kayıkta',
- tamTxtEnd:'Prolog\'un 100 bölümünü bitirdin, eline sağlık! 1923\'e uzanan yolun devamı için Tam Sürüm\'ü bir kez al.'});
+ tamTxtEnd:'{n} bölüm ücretsizdi, hepsini bitirdin! 1923\'e uzanan yolun devamı Tam Sürüm\'le açılır; ilerlemen kayıtlı, kaldığın yerden sürer.'});
 Object.assign(L10.en,{story:'Night Road',storyAlt:'Continue: Chapter {c}',g_gece:'Night',g_kalan:'{k} more chapters to 1923',
  g_bitti:'Chapter {n} cleared',g_son:'1923',g_sira:'Next: {c}',g_sessiz:'Silent Inspector',g_golgeGibi:'Like a shadow',
  g_hedef:'TARGET',g_hedefTut:'Target arrested · head for the exit',g_hedefKel:'Find the target, sneak up behind: B to cuff',g_kacis:'Reach the exit unseen',
@@ -31,7 +35,7 @@ Object.assign(L10.en,{story:'Night Road',storyAlt:'Continue: Chapter {c}',g_gece
  g_sandik:'Crate',g_sandikDepo:'in the depot',g_sandikTas:'Bekir carries it',g_sandikKayik:'on the boat',g_ekipEksik:'Everyone must reach the boat: {k}',g_sandikYok:'Get the ammunition crate onto the boat first',
  g_kilitHilmi:'Hilmi the telegraphist can pick this lock',g_kirikBekir:'Bekir the porter can break this door',g_sandikBekir:'Bekir the porter carries the crate',g_dikkat:'"There\'s a wounded man over there!"',g_dikkatSaadet:'Nurse Saadet can distract the guard',
  g_kilitAcildi:'Lock picked',g_kapiKirildi:'Door open',g_sec:'Next',g_yuklendi:'Crate on the boat',
- tamTxtEnd:'You cleared all 100 chapters of the Prologue, well done! Unlock the rest of the road to 1923 once.'});
+ tamTxtEnd:'You finished all {n} free chapters! The rest of the road to 1923 unlocks with the Full Version; your progress is saved.'});
 Object.assign(TIPS.tr,{
  gece:'<b>Gece Yolu:</b> 1923 bölüm. Her gece on bölüm: Devriye, Operasyon, Gölge Birliği ve gecenin sonunda özel bir bölüm. Her 100. bölümde bir patron.',
  operasyon:'<b>Operasyon:</b> nöbetçilerin <b>görüş konisine</b> girme. Arkalarından yaklaşıp <b>B</b>: sessizce etkisiz bırak. Hedefin arkasında <b>B</b>: kelepçe. Alarm çalmazsa ve kimse ölmezse: <b>Sessiz Komiser</b>.',
@@ -85,7 +89,7 @@ const UYE_AD={tr:{bekir:'Hamal Bekir',recep:'Sandalcı Recep',hilmi:'Telgrafçı
 
 /* ---------- başlatma ---------- */
 function geceBasla(n,cp){n=Math.max(1,Math.min(GECE_SON,n|0));
- if(n>GECE_UCRETSIZ&&!tamMi()){tamEkrani(()=>geceBasla(n,cp),true,()=>{if(state!=='title')goTitle();});return;}
+ if(geceKilit(n)){tamEkrani(()=>geceBasla(n,cp),true,()=>{if(state!=='title')goTitle();});return;}
  initAudio();['ovTitle','ovSel','ovWin','ovPause'].forEach(id=>$(id).hidden=true);
  mode='gece';geceNo=n;lvIdx=-1;save.gece.son=n;persist();
  const L=geceKur(n);
@@ -421,7 +425,7 @@ function geceListe(){const L=$('selList');if(!L)return;const ac=save.gece.acik;c
   const sira=document.createElement('div');sira.className='gsira';
   const son=gc===193?GECE_SON:n0+9;
   for(let n=n0;n<=son;n++){const b=document.createElement('button');b.type='button';b.className='gb'+(n===save.gece.son?' gson':'')+(n%100===0||n===GECE_SON?' gpat':'');
-   const y=save.gece.y[n]||0;const tur=geceTur(n);if(n>GECE_UCRETSIZ&&!tamMi())b.className+=' gtam';
+   const y=save.gece.y[n]||0;const tur=geceTur(n);if(geceKilit(n))b.className+=' gtam';
    b.innerHTML=`<i>${TUR_IKON[HIK_N[n]?'hikaye':tur]}</i>${n}<s>${y?'★'.repeat(y):'·'}</s>`;
    b.title=geceAd(n);b.disabled=n>ac;b.setAttribute('aria-label',geceAd(n));
    if(n<=ac)b.addEventListener('click',()=>{gListeScroll=L.scrollTop;tone(660,.05,'square',.04);geceBasla(n);});
