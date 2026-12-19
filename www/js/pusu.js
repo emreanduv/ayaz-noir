@@ -77,7 +77,9 @@ function pusuBasla(i){i=Math.max(0,Math.min(PSAHNE.length-1,i|0));initAudio();['
 window.__ayaz.pusuBasla=pusuBasla;
 
 /* ---------- görüş: sanal 320×184 sahneyi ekrana oturt ---------- */
-function pvOlcek(){const s=Math.min(W/PV_W,VH/PV_H)*(W<VH?1:1);const ox=(W-PV_W*s)/2,oy=W<VH?Math.max(0,(VH-PV_H*s)*0.42):(VH-PV_H*s)/2;return{s,ox,oy};}
+function pvOlcek(){if(W<VH){const s=Math.min(W/PV_W,VH/PV_H);return{s,ox:(W-PV_W*s)/2,oy:Math.max(0,(VH-PV_H*s)*0.42)};}
+ // yatay tam ekran: sahne yüksekliği biraz taşar (tavan kırpılır), yanlarda dar perde kalır
+ const s=Math.min(W/PV_W,VH/(PV_H-18));return{s,ox:(W-PV_W*s)/2,oy:VH-PV_H*s};}
 function pvEkrandan(cx,cy){const r=cv.getBoundingClientRect();const X=(cx-r.left)/r.width*W,Y=(cy-r.top)/r.height*VH;const o=pvOlcek();return{x:(X-o.ox)/o.s,y:(Y-o.oy)/o.s};}
 
 /* ---------- düşman ---------- */
@@ -233,13 +235,13 @@ addEventListener('pointermove',e=>{if(!pu||mode!=='pusu')return;if(e.pointerId==
 ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{if(pu&&(e.pointerId===pu.siperId)){pu.dokSiper=false;pu.siperId=null;}if(pu&&e.pointerId===pu.kayId)pu.kayId=null;}));
 
 /* ---------- metinler, menü ---------- */
-Object.assign(L10.tr,{pusu:'Pusu: 3 sahne',pusuAlt:'Deneme · siperden dokun, vur'});
-Object.assign(L10.en,{pusu:'Ambush: 3 scenes',pusuAlt:'Prototype · tap to shoot from cover'});
+Object.assign(L10.tr,{pusu:'Pusu: 3 sahne',pusuAlt:'Siperden dokun, vur'});
+Object.assign(L10.en,{pusu:'Ambush: 3 scenes',pusuAlt:'Tap to shoot from cover'});
 Object.assign(TIPS.tr,{pusu:'<b>Pusu:</b> adama <b>dokun</b>, ateş et. Kafaya isabet tek kurşun. <b>SİPER</b>e basılı tut ya da parmağını aşağı kaydır: eğil, kurşun geçsin, şarjör dolsun. Kırmızı parıltı: ateş etmek üzere! Sivili vurma. Ağır çekim göstergesi dolunca <b>AĞIR</b>. Kumandada yönler nişangâh, A ateş, B siper (klavyede X / Shift).'});
 Object.assign(TIPS.en,{pusu:'<b>Ambush:</b> <b>tap</b> an enemy to shoot. A headshot takes one bullet. Hold <b>COVER</b> or swipe down: duck, let the bullets pass, reload. Red glint: he is about to fire! Don\'t hit civilians. When the meter fills, press <b>SLOW</b>. Controller: d-pad moves the sight, A fires, B takes cover.'});
 TIP_ORDER.unshift('pusu');
 (function(){const b=document.createElement('button');b.className='mb';b.id='bPusu';b.type='button';b.innerHTML=`<span data-t="pusu"></span><span class="alt" id="pusuAlt"></span>`;
- const st=$('bOda')||$('bStory');st.parentNode.insertBefore(b,st);b.addEventListener('click',()=>{initAudio();tone(660,.05,'square',.04);pusuListe();});
+ b.classList.add('ana');const st=$('bFree');st.classList.remove('ana');st.parentNode.insertBefore(b,st);b.addEventListener('click',()=>{initAudio();tone(660,.05,'square',.04);pusuListe();});
  const ov=document.createElement('div');ov.id='ovPusu';ov.className='ov dim';ov.hidden=true;ov.innerHTML='<h2 data-t="pusu"></h2><div id="pusuList" style="display:flex;flex-direction:column;gap:7px;width:min(360px,100%)"></div><button class="mb sm" id="pusuGeri" type="button" data-t="back"></button>';
  $('ovSel').parentNode.insertBefore(ov,$('ovSel'));$('pusuGeri').addEventListener('click',()=>{ov.hidden=true;});})();
 function pusuListe(){const L=$('pusuList');L.innerHTML='';const en=LANG==='en';
@@ -248,3 +250,12 @@ function pusuListe(){const L=$('pusuList');L.innerHTML='';const en=LANG==='en';
   b.disabled=i+1>save.pusu.acik;if(!b.disabled)b.addEventListener('click',()=>{tone(660,.05,'square',.04);pusuBasla(i);});L.appendChild(b);});
  $('ovPusu').hidden=false;applyLang();}
 refreshUI=(f=>function(){f.apply(this,arguments);try{const a=$('pusuAlt');if(a){const top=Object.values(save.pusu.y).reduce((s,v)=>s+v,0);a.textContent=t('pusuAlt')+' · ★'+top+'/9';}}catch(e){}})(refreshUI);
+
+/* ---------- tam ekran yatay: klasik kumanda yok, dikte 'yan çevir' perdesi ---------- */
+(function(){const T=()=>LANG==='en'?['Turn your phone sideways','Pusu is played in landscape.','Main menu']:['Telefonu yan çevir','Pusu yatay ekranda oynanır.','Ana menü'];
+ function yaz(){const t=T();const a=$('pCevirT'),b=$('pCevirG');if(a)a.innerHTML=`<b>${t[0]}</b><br><small>${t[1]}</small>`;if(b)b.textContent=t[2];}
+ yaz();const bg=$('pCevirG');if(bg)bg.addEventListener('click',()=>goTitle());
+ const _pb=pusuBasla;pusuBasla=function(i){_pb(i);yaz();if(typeof yerlesTekrar==='function')yerlesTekrar();};
+ const _gt=goTitle;goTitle=function(){_gt();if(typeof yerlesTekrar==='function')yerlesTekrar();};
+ const _up=update;update=function(dt){if(mode==='pusu'&&!$('pCevir').hidden)return;_up(dt);};
+ window.__pusuCevir=yaz;})();

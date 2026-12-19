@@ -8,6 +8,7 @@
 - **Gece Yolu (1923 bölüm, 1.2.0):** `www/js/gece.js` bölüm numarasını türe/semte/tohuma çevirir ve bölümü üretir (Devriye, Operasyon, Gölge Birliği, patron, kovalama, kâbus, final; 26 hikâye bölümü `HIK` listesinde, P ve 1.1 elle çizilmiş); `www/js/gece-oyun.js` oynanış (görüş konisi, kılık, kelepçe, sessiz bayıltma, ekip geçişi), kişiler, yeni arka planlar (halic, levent, eski), müzik ve liste. Ritim ve sayılar Senaryo Kitabı'ndaki "1923 Bölüm: Dört Ustanın Dersi" bölümündedir; değişiklik önce kitaba.
 - Erişilebilirlik denetimi: 1923 bölümün hepsi kurulur ve başlangıçtan çıkışa (Operasyon'da hedefe, Gölge'de sandığa) erişilir; denetim betiği `araclar/gece-erisim.cjs` (`node araclar/gece-erisim.cjs`), yayın kontrolünde çalışır.
 - Derleme: `store/TETIK-IOS` değişince `.github/workflows/ios.yml` (macos-latest) → TestFlight; günlük `ci-ios` dalında.
+- **Pusu ana yol (Emre, 19 Ara 2026):** siper nişancısı (`www/js/pusu.js`) oyunun devam edeceği tarz; yatay tam ekran ve dokunmatik. Pusu'da ve ana menüde klasik kumanda yok (Emre: "gameboy tuşları bu versiyonda fazlalık"); dikte "Telefonu yan çevir" perdesi, oyun donar. Klasik kumanda yalnız eski platform modlarında (Serbest, Baskın, Gece Yolu) görünür; klavye ve oyun kolu her yerde çalışır.
 - Nişan: otomatik nişan açık; Emre "yumuşat" diyene kadar yumuşatılmaz.
 - Karakterler ve olaylar Senaryo Kitabı'ndan; yeni bölüm önce kitaba, sonra `bolumler.js`'e.
 
