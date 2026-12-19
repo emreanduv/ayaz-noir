@@ -215,6 +215,7 @@ function silahUpdate(p,dt,bH,yatik,asili){
  const asagiCapraz=inp.down&&!asili&&!p.ladder&&(yatik||!p.onGround||yonT!==0);
  const taban=(inp.up&&!yatik&&!asili)?-0.72:(asagiCapraz?(yatik?0.45:0.62):0);
  const h=hedefBul(p,ox,oy,taban);let hedefAci=h?Math.max(-1.25,Math.min(1.1,h.a)):taban;if(lv&&lv.silahsiz)hedefAci=1.1;
+ if(window.odaNisan){const N=odaNisan();if(N){const dxn=N.x-ox,dyn=N.y-oy;if(Math.abs(dxn)>2&&!yatik)p.f=dxn>0?1:-1;hedefAci=Math.max(-1.35,Math.min(1.3,Math.atan2(dyn,Math.abs(dxn))));bH=bH||N.ates;}}
  p.aim+=(hedefAci-p.aim)*Math.min(1,dt*22);
  if(p.atesKilit){if(!inp.b)p.atesKilit=false;bH=false;}
  if(lv&&(lv.golge||lv.silahsiz))bH=false;

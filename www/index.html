@@ -175,6 +175,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 <script src="js/gece.js"></script>
 <script src="js/oyun.js"></script>
 <script src="js/gece-oyun.js"></script>
+<script src="js/oda.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.Capacitor&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
 <script src="bildirim-ortak.js"></script><script src="bildirim-paket.js"></script>
