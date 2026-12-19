@@ -1,6 +1,6 @@
 // Ayaz çevrimdışı önbelleği: bir kez internetle açıldıktan sonra oyun uçakta da oynanır.
-const SURUM='ayaz-v4';
-const DOSYALAR=['./','index.html','manifest.webmanifest','ikon-512.png','pano.js','js/kabuk.js','js/cizim.js','js/sahne.js','js/bolumler.js','js/gece.js','js/oyun.js','js/gece-oyun.js','js/oda.js','js/pusu.js','ses-kurtarici.js','titresim.js','esitle.js','bildirim-ortak.js','bildirim-paket.js',
+const SURUM='ayaz-v5';
+const DOSYALAR=['./','index.html','manifest.webmanifest','ikon-512.png','pano.js','js/kabuk.js','js/cizim.js','js/sahne.js','js/bolumler.js','js/gece.js','js/oyun.js','js/gece-oyun.js','js/oda.js','js/pusu.js','js/cila.js','ses-ayar.js','ornek-ses.js','his.js','sesler/cam.m4a','sesler/carpma1.m4a','sesler/carpma2.m4a','sesler/dusmanAtes1.m4a','sesler/dusmanAtes2.m4a','sesler/dusmanAtes3.m4a','sesler/dusmanAtes4.m4a','sesler/patlama.m4a','sesler/sarjor.m4a','sesler/tabanca1.m4a','sesler/tabanca2.m4a','sesler/tabanca3.m4a','sesler/tahta1.m4a','sesler/tahta2.m4a','sesler/tahta3.m4a','sesler/tik1.m4a','sesler/tik2.m4a','sesler/vurus1.m4a','sesler/vurus2.m4a','sesler/vurus3.m4a','sesler/vurus4.m4a','ses-kurtarici.js','titresim.js','esitle.js','bildirim-ortak.js','bildirim-paket.js',
  'fonts/bungee-latin-400-normal.woff2','fonts/bungee-latin-ext-400-normal.woff2',
  'fonts/rubik-latin-500-normal.woff2','fonts/rubik-latin-800-normal.woff2','fonts/rubik-latin-ext-500-normal.woff2','fonts/rubik-latin-ext-800-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SURUM).then(c=>Promise.all(DOSYALAR.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()));});

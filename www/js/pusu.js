@@ -195,11 +195,11 @@ drawWorld=function(){if(mode!=='pusu'||!pu){_drawWorldP();return;}
  g.restore();
  // ön siper ve Ayaz'ın eli
  S.on(zt,eg);
- if(eg<0.6){const gx=PV_W*0.78,gy=PV_H-10+eg*30;const a=Math.atan2(pu.nis.y-gy,pu.nis.x-gx);
-  cap(PV_W+10,PV_H+20,gx,gy,7);fs(lg(gx,0,PV_W,0,['#283041','#141924']),OL,0.8);
-  g.save();g.translate(gx,gy);g.rotate(a);g.scale(3.2,3.2);drawPistol();g.restore();
-  circ(gx,gy,4.2);fs('#dfae88',OL,0.6);
-  if(pu.ates>0){const mx=gx+Math.cos(a)*30,my=gy+Math.sin(a)*30;glow(mx,my,22,'255,220,150',1);muzzle(mx,my,a,2.6,zt);}}
+ if(eg<0.6){const gx=PV_W*0.8,gy=PV_H-20+eg*40;const a=Math.atan2(pu.nis.y-gy,pu.nis.x-gx);
+  cap(PV_W+14,PV_H+26,gx,gy,9);fs(lg(gx,0,PV_W,0,['#283041','#141924']),OL,0.8);
+  g.save();g.translate(gx,gy);g.rotate(a);g.scale(4.4,4.4);drawPistol();g.restore();
+  circ(gx,gy,5.6);fs('#dfae88',OL,0.6);
+  if(pu.ates>0){const mx=gx+Math.cos(a)*40,my=gy+Math.sin(a)*40;glow(mx,my,22,'255,220,150',1);muzzle(mx,my,a,2.6,zt);}}
  g.restore();
  // karartma, ağır çekim tonu, hasar kırmızısı
  g.fillStyle=rg(W/2,VH/2,Math.min(W,VH)*0.4,Math.max(W,VH)*0.8,['rgba(0,0,0,0)','rgba(0,0,0,.45)']);g.fillRect(0,0,W,VH);
