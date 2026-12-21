@@ -1,0 +1,4 @@
+surum 1.2.2 yapi 116
+iCloud yeteneği zaten açık
+yuklendi 1.2.2 (116)
+success Mon Dec 21 21:22:23 UTC 2026
