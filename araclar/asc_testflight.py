@@ -1,11 +1,12 @@
 # Ayaz TestFlight: grupları kurar (ilk seferde), testçileri ekler, son build'i iç ve dış gruba verir,
 # dış test için beta incelemesine gönderir. Örnek: Kurt Yolu araclar/asc_testflight.py ve asc_metadata.py
 import jwt, time, json, os, urllib.request, urllib.error
+from test_ekibi import ekip, gizle
 KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']
 KEY=open(os.path.expanduser(f'~/private_keys/AuthKey_{KID}.p8')).read()
 NOT=os.environ.get('NOT') or 'İlk oynanır dilim: Prolog (Bir Kar Gecesi, Üsküdar) ve 1.1 Tünel (Karaköy); Serbest mod Galata Damları. Ağır çekim ve atlayış (aşağı + A), çay, klasik kumanda.'
 out=[]
-def ok(s): out.append(s); print(s)
+def ok(s): s=gizle(s); out.append(s); print(s)
 def api(m,p,b=None):
     t=jwt.encode({'iss':ISS,'exp':int(time.time())+600,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID})
     r=urllib.request.Request('https://api.appstoreconnect.apple.com/'+p,method=m,data=json.dumps(b).encode() if b else None,headers={'Authorization':'Bearer '+t,'Content-Type':'application/json'})
@@ -25,7 +26,7 @@ if not d or d[0]['attributes'].get('processingState')!='VALID': ok('build hazır
 b=d[0]; B=b['id']; ok('build '+b['attributes']['version']+' '+str(b['attributes'].get('processingState')))
 if b['attributes'].get('usesNonExemptEncryption') is None:
     api('PATCH',f'v1/builds/{B}',{'data':{'type':'builds','id':B,'attributes':{'usesNonExemptEncryption':False}}})
-TESTCI=['emreanduv@hotmail.com','zeynepbayramcavus@icloud.com','mbayramcavus@icloud.com','mebayramcavus@icloud.com']
+TESTCI,IC_TESTCI=ekip(lambda p: api('GET',p[1:]))
 mevcut={x['attributes']['name']:x['id'] for x in (api('GET',f'v1/apps/{A}/betaGroups') or {}).get('data',[])}
 def grup(ad,internal):
     if ad in mevcut: return mevcut[ad]
@@ -35,15 +36,15 @@ def grup(ad,internal):
     if r: ok('grup kuruldu: '+ad)
     return r['data']['id'] if r else None
 def testci_ekle(gid,emails):
-    var={y['attributes'].get('email') for y in (api('GET',f'v1/betaGroups/{gid}/betaTesters?limit=50') or {}).get('data',[])}
+    var={(y['attributes'].get('email') or '').lower() for y in (api('GET',f'v1/betaGroups/{gid}/betaTesters?limit=50') or {}).get('data',[])}
     for e in emails:
         if e in var: continue
         r=api('POST','v1/betaTesters',{'data':{'type':'betaTesters','attributes':{'email':e},'relationships':{'betaGroups':{'data':[{'type':'betaGroups','id':gid}]}}}})
-        if r is not None: ok('testçi eklendi '+e.split('@')[0][:3]+'…')
+        if r is not None: ok('testçi eklendi')
 ic=[k for k,v in mevcut.items() if k.endswith('İç Test') or k=='Mr. Anduv! Ekibi']
 ig=mevcut[ic[0]] if ic else grup('Mr. Anduv! İç Test',True)
 if ig:
-    testci_ekle(ig,['emreanduv@hotmail.com'])
+    testci_ekle(ig,IC_TESTCI)
     ok('iç grup tüm build\'lere erişiyor')
 eg=grup('Mr. Anduv! Testçiler',False)
 bl=api('GET',f'v1/apps/{A}/betaAppLocalizations')
