@@ -43,7 +43,7 @@ const PSAHNE=[
    for(const cx of[70,250]){rrect(cx-5,0,10,PV_ZEMIN,1);fs(lg(cx-5,0,cx+5,0,['#2a2e36','#4a505a','#22262c']),OL,0.5);}
    g.fillStyle='#0c0d12';g.beginPath();g.moveTo(132,150);g.lineTo(132,74);g.arc(160,74,28,Math.PI,0);g.lineTo(188,150);g.closePath();g.fill(); // peron kemeri
    txt('PERON',160,40,'#e8eef4',7,'center',true);circ(160,24,9);fs('#f0ead8',OL,0.6);ln(160,24,160,18,'#1a1a1a',0.8);ln(160,24,164,26,'#1a1a1a',0.8);
-   if(window.MrPano){const A=AFISLER[0];g.save();MrPano.ciz(g,A,86,46,40,14,{olcek:SC,en:LANG==='en',yaziFont:'Bungee',sozFont:'Rubik'});g.restore();const B=AFISLER[8];g.save();MrPano.ciz(g,B,196,46,40,14,{olcek:SC,en:LANG==='en',yaziFont:'Bungee',sozFont:'Rubik'});g.restore();}
+   if(window.MrPano){const A=AFISLER[0];g.save();MrPano.ciz(g,A,86,46,40,14,{olcek:SC,en:LANG==='en',yaziFont:'Bungee',sozFont:'Rubik'});g.restore();const B=AFISLER.find(a=>a[0]==='TAMGA YOLU')||AFISLER[1];g.save();MrPano.ciz(g,B,196,46,40,14,{olcek:SC,en:LANG==='en',yaziFont:'Bungee',sozFont:'Rubik'});g.restore();}
    avizeCiz(110,14,t,0.8);avizeCiz(210,14,t,0.8);},
   sakla:[
    {ciz(t){rrect(14,84,64,66,2);fs(lg(0,84,0,150,['#5a3a24','#3a2414']),OL,0.6);g.fillStyle='rgba(255,210,140,.7)';g.fillRect(20,92,52,18);txt('GİŞE',46,76,'#e2b866',6,'center',true);ln(20,101,72,101,'#3a2414',0.8);},ust:88},

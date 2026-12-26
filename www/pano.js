@@ -37,6 +37,40 @@ function hilal(c,x,y,r,col,yon){ // dış daire − iç daire (alttaki zemini si
 /* ---------- sahneler (birim kutu: y −1..1, x −1.5..1.5; kontur L) ---------- */
 const L=0.075;
 const SAHNE={
+uzay(c,A){ // Yel Kanadı: yıldızların arasında kanatlı gemi
+  hale(c,0.2,-0.1,1.3,A[6],0.5);
+  for(let k=0;k<16;k++){daire(c,-1.5+((k*0.613)%1)*3,-0.95+((k*0.381)%1)*1.9,0.02+(k%3)*0.012);c.fillStyle='#ffffff';c.fill();}
+  egri(c,[[-0.75,-0.1],[-1.6,0.0],[-0.75,0.16]]);c.fillStyle=A[6];c.fill();
+  yol(c,[[0.1,-0.12],[-0.55,-0.85],[-0.85,-0.8],[-0.5,-0.1]]);dol(c,dg(c,0,-0.85,0,0,[[0,'#dfe8f4'],[1,'#7f97b8']]),L);
+  yol(c,[[0.1,0.18],[-0.55,0.85],[-0.85,0.8],[-0.5,0.16]]);dol(c,dg(c,0,0,0,0.85,[[0,'#b4c4da'],[1,'#54698a']]),L);
+  yol(c,[[1.25,0.03],[0.55,-0.2],[-0.75,-0.2],[-0.9,0.03],[-0.75,0.26],[0.55,0.26]]);dol(c,dg(c,0,-0.2,0,0.26,[[0,'#ffffff'],[1,'#93a8c6']]),L);
+  elips(c,0.42,-0.02,0.24,0.1);dol(c,'#1b4f8f',L*0.6);kivilcim(c,1.0,-0.7,0.16,'#ffffff');
+},
+sofra(c,A){ // Dönen Sofra: bakır sini, tabaklar, buhar
+  hale(c,0,0,1.3,A[6],0.5);golge(c,0,0.8,0.9);
+  elips(c,0,0.32,1.2,0.5);dol(c,'#7a3a18',L);elips(c,0,0.24,1.2,0.48);dol(c,dg(c,-1.2,0,1.2,0,[[0,'#f0b070'],[0.5,'#c8743a'],[1,'#8a4a20']]),L);
+  elips(c,0,0.24,0.98,0.37);c.lineWidth=0.03;c.strokeStyle='#ffe0b0';c.stroke();
+  [[-0.58,0.2,'#c8102e'],[0.56,0.2,'#4f8a2e'],[0,0.44,'#f2c230']].forEach(p=>{elips(c,p[0],p[1],0.3,0.13);dol(c,'#fff8ea',L*0.6);elips(c,p[0],p[1]-0.03,0.19,0.075);dol(c,p[2],0.02);});
+  yol(c,[[-0.3,-0.1],[0.3,-0.1],[0.22,0.16],[-0.22,0.16]]);dol(c,'#b85a24',L);elips(c,0,-0.1,0.3,0.09);dol(c,'#ffd27a',L*0.6);
+  for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(k*0.17,-0.24);c.bezierCurveTo(k*0.17-0.16,-0.45,k*0.17+0.16,-0.6,k*0.17,-0.85);c.lineWidth=0.05;c.strokeStyle='rgba(255,255,255,0.75)';c.stroke();}
+},
+tir(c,A){ // Kervan Yolu: kırmızı tır, dorsede türbin kanadı
+  hale(c,0.2,-0.1,1.3,A[6],0.5);yol(c,[[-1.6,0.66],[1.6,0.66],[1.6,0.95],[-1.6,0.95]]);c.fillStyle='#2a2e32';c.fill();
+  for(let k=0;k<5;k++)cizgi(c,[[-1.4+k*0.65,0.8],[-1.1+k*0.65,0.8]],'#f4f0e0',0.04);
+  yol(c,[[-1.45,0.22],[0.5,0.22],[0.5,0.36],[-1.45,0.36]]);dol(c,'#3a4450',L*0.8);
+  egri(c,[[0.42,0.18],[0.42,-0.1],[-0.4,-0.2],[-1.6,-0.02],[-0.4,0.18]]);dol(c,dg(c,0,-0.2,0,0.18,[[0,'#ffffff'],[1,'#b8c2cc']]),L);
+  yol(c,[[0.6,0.42],[0.6,-0.5],[1.05,-0.5],[1.3,-0.08],[1.34,0.42]]);dol(c,dg(c,0,-0.5,0,0.42,[[0,'#ff4a4a'],[1,'#a01018']]),L);
+  yol(c,[[0.82,-0.36],[1.0,-0.36],[1.16,-0.06],[0.82,-0.06]]);dol(c,'#bfe0ff',L*0.6);
+  [-1.2,-0.85,-0.5,0.78,1.12].forEach(x=>{daire(c,x,0.52,0.17);dol(c,'#17191c',L*0.6);daire(c,x,0.52,0.07);c.fillStyle='#c8ccd2';c.fill();});
+},
+tepe(c,A){ // Yokuş Yolu: tepeyi tırmanan araba
+  hale(c,0.2,-0.3,1.3,A[6],0.5);daire(c,0.95,-0.62,0.22);c.fillStyle=A[6];c.fill();
+  c.beginPath();c.moveTo(-1.7,0.95);c.lineTo(-1.7,0.8);c.bezierCurveTo(-0.7,0.8,-0.3,0.3,0.4,0.05);c.bezierCurveTo(0.9,-0.1,1.2,0.1,1.7,0.3);c.lineTo(1.7,0.95);c.closePath();dol(c,dg(c,0,0,0,0.95,[[0,'#7cb04a'],[1,'#3a6a28']]),L);
+  c.save();c.translate(-0.2,0.02);c.rotate(-0.42);
+  yol(c,[[-0.62,0.12],[-0.62,-0.16],[-0.3,-0.2],[-0.14,-0.46],[0.24,-0.46],[0.4,-0.18],[0.68,-0.1],[0.7,0.12]]);dol(c,dg(c,0,-0.46,0,0.12,[[0,'#ffcf4a'],[1,'#d8801a']]),L);
+  yol(c,[[-0.16,-0.2],[-0.05,-0.37],[0.18,-0.37],[0.28,-0.2]]);dol(c,'#bfe0ff',L*0.6);
+  [-0.36,0.4].forEach(x=>{daire(c,x,0.15,0.19);dol(c,'#17191c',L*0.6);daire(c,x,0.15,0.08);c.fillStyle='#e0e4ea';c.fill();});c.restore();
+},
 top(c,A){ // Kaptan Mecit: çimde uçan top, hız çizgileri
   hale(c,0.1,-0.1,1.25,A[6],0.55);
   c.fillStyle=dg(c,0,0.45,0,1,[[0,'#3f9a3a'],[1,'#1d5a1e']]);elips(c,0,1.05,1.6,0.55);c.fill();
