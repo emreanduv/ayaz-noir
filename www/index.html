@@ -59,6 +59,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 #ovSel{justify-content:flex-start}
 #selList{display:flex;flex-direction:column;gap:7px;width:100%;align-items:center;overflow-y:auto;flex:1 1 auto;min-height:0}
 #selList .mb{text-align:left;font-size:16px}
+#silKutu{display:flex;flex-direction:column;align-items:center;gap:9px}
 #coach{position:absolute;left:8px;right:8px;top:30px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;background:rgba(5,7,11,.92);border:2px solid var(--gold);border-radius:10px;color:var(--cream);font-size:14px;line-height:1.4;text-align:center}
 #coach[hidden]{display:none}
 #coach b{color:var(--gold)}
@@ -146,6 +147,12 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
     <button class="mb sm" id="setErase" type="button"></button>
     <button class="mb" id="setOk" type="button" data-t="close"></button>
   </div>
+  <div id="ovSil" class="ov dim" role="dialog" aria-modal="true" aria-labelledby="silH" hidden><div id="silKutu">
+    <h2 id="silH" data-t="silS"></h2>
+    <p data-t="silM"></p>
+    <button class="mb sm" id="silEvet" type="button" data-t="silE"></button>
+    <button class="mb" id="silHayir" type="button" data-t="silV"></button>
+  </div></div>
   <div id="ovHelp" class="ov dim" hidden>
     <h2 data-t="help"></h2>
     <div class="list" id="helpList"></div>

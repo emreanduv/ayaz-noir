@@ -35,7 +35,7 @@ tr:{subtitle:'Kar o gece İstanbul\'a sessiz yağıyordu.',free:'Serbest: Galata
  share:'Öner',shareWin:'Paylaş',shareText:'Ayaz: İstanbul karında bir dedektif. Bir Mr. Anduv! yapımı.',copied:'Bağlantı kopyalandı',
  help:'Nasıl Oynanır',settings:'Ayarlar',back:'Geri',pause:'Mola',resume:'Devam',restart:'Baştan başla',home:'Ana ekran',close:'Kapat',ok:'Tamam',continue:'Devam',
  langBtn:'Dil: Türkçe',soundOn:'Ses: açık',soundOff:'Ses: kapalı',shakeOn:'Sarsıntı: açık',shakeOff:'Sarsıntı: kapalı',
- rate:'Puan ver',rateQ:'Ayaz\'ı beğendin mi?',idea:'Önerim var',later:'Sonra',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Bir daha dokun',
+ rate:'Puan ver',rateQ:'Ayaz\'ı beğendin mi?',idea:'Önerim var',later:'Sonra',feedback:'Bize yaz',erase:'Verilerimi sil',silS:'Verilerin silinsin mi?',silM:'Bölümler, rekor, rehber ve ayarlar bu cihazdan ve varsa iCloud kopyasından silinir; geri alınamaz. Tam Sürüm satın alımın kalır.',silE:'Evet, sil',silV:'Vazgeç',
  resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',
  tamTtl:'Tam Sürüm',tamBuy:'Tam Sürümü Al',tamRestore:'Satın alımı geri yükle',tamLater:'Şimdi değil',tamTxt:'Ayaz\'ın bütün hikâyesi: prolog, üç kısım, bütün bölümler ve 1923\'e uzanan son. Bir kez al, hep senin.',tamTxtEnd:'Antrepo\'yu bitirdin, eline sağlık! Hikâyenin devamı için Tam Sürüm\'ü bir kez al.',tamOk:'Tam Sürüm açıldı. Kar yağmaya devam ediyor.',tamNone:'Geri yüklenecek satın alım bulunamadı',
  soon:'yakında',locked:'kilitli',part1:'1. Kısım: Karlı Gece',part23:'2. ve 3. Kısım: yakında',
@@ -49,7 +49,7 @@ en:{subtitle:'That night the snow fell silent on Istanbul.',free:'Free: Galata R
  share:'Share',shareWin:'Share',shareText:'Ayaz: a detective in the Istanbul snow. A Mr. Anduv! production.',copied:'Link copied',
  help:'How to Play',settings:'Settings',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart',home:'Main menu',close:'Close',ok:'OK',continue:'Continue',
  langBtn:'Language: English',soundOn:'Sound: on',soundOff:'Sound: off',shakeOn:'Screen shake: on',shakeOff:'Screen shake: off',
- rate:'Rate us',rateQ:'Enjoying Ayaz?',idea:'I have an idea',later:'Later',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',
+ rate:'Rate us',rateQ:'Enjoying Ayaz?',idea:'I have an idea',later:'Later',feedback:'Write to us',erase:'Delete my data',silS:'Delete your data?',silM:'Chapters, best score, guide and settings are deleted from this device and from any iCloud copy. This cannot be undone. Your Full Version purchase stays.',silE:'Yes, delete',silV:'Cancel',
  resetGuide:'Show the guide again',guideReset:'The guide will show again',
  tamTtl:'Full Version',tamBuy:'Get the Full Version',tamRestore:'Restore purchase',tamLater:'Not now',tamTxt:'The whole story of Ayaz: prologue, three parts, every chapter and the ending that reaches back to 1923. Buy once, keep forever.',tamTxtEnd:'You cleared the Warehouse, well done! Unlock the rest of the story once.',tamOk:'Full Version unlocked. The snow keeps falling.',tamNone:'No purchase found to restore',
  soon:'soon',locked:'locked',part1:'Part 1: Snowy Night',part23:'Parts 2 and 3: coming soon',
@@ -96,7 +96,7 @@ function refreshUI(){
  const son=Math.min(save.unlocked-1,CH.filter(c=>c.var).length-1);$('storyAlt').textContent=t('storyAlt').replace('{c}',chAd(Math.max(0,son)));
  $('bMusic').textContent=save.sound?'♪':'✕';
  $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');$('setShake').textContent=save.shake?t('shakeOn'):t('shakeOff');
- $('setErase').textContent=eraseArm?t('eraseSure'):t('erase');
+ $('setErase').textContent=t('erase');
  $('setRate').hidden=!canRate();
  $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('');
  const L=$('selList');L.innerHTML='';
@@ -133,14 +133,14 @@ function tamKapat(acildi){hide('ovTam');const s=tamSonra,v=tamVaz;tamSonra=null;
 const canRate=()=>native&&!isQuest&&!!(CAP.Plugins&&CAP.Plugins.InAppReview);
 
 /* ---------- ekran katmanları ---------- */
-const OVS=['coach','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang','ovTitle'];
-let coachOn=false,coachSoft=false,retTo=null,eraseArm=false,winNext=null;
+const OVS=['coach','ovSil','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang','ovTitle'];
+let coachOn=false,coachSoft=false,retTo=null,silAn=0,silindi=false,winNext=null;
 const vis=id=>{const el=$(id);return el&&!el.hidden;};
 function sigdir(){document.querySelectorAll('.ov').forEach(el=>{if(el.hidden||el.id==='ovHelp'||el.id==='ovSel')return;el.style.zoom='';let z=1;
   for(let k=0;k<4;k++){const ch=el.clientHeight,sh=el.scrollHeight;if(sh<=ch+1)break;z=Math.max(.7,z*ch/sh*.98);el.style.zoom=z;}});}
 function show(id){$(id).hidden=false;refreshUI();odakSifirla();sigdir();requestAnimationFrame(sigdir);}
 function hide(id){$(id).hidden=true;odakSifirla();}
-function uiPaused(){return coachOn||['ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang'].some(vis);}
+function uiPaused(){return coachOn||['ovSil','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang'].some(vis);}
 function toggleMenu(force){const open=force!==undefined?force:!vis('ovPause');if(open&&!(state==='play'||state==='comic'||state==='dead'))return;if(open){$('pRestart').hidden=mode==='free'&&state!=='play';show('ovPause');}else hide('ovPause');}
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2000);}
 function showTip(k){coachOn=true;$('coachTxt').innerHTML=TIPS[LANG][k];$('coachOk').hidden=false;$('coach').classList.remove('soft');$('coach').hidden=false;$('coach').dataset.k=k;tone(880,.08,'triangle',.05);odakSifirla();}
@@ -181,7 +181,13 @@ on('setShake',()=>{save.shake=!save.shake;persist();refreshUI();});
 on('setRate',()=>askRate());on('setTam',()=>tamEkrani(null));on('bTam',()=>tamEkrani(null));on('setRestore',async()=>{const ok=await tamGeriYukle();toast(ok?t('tamOk'):t('tamNone'));});
 on('tBuy',async()=>{const ok=await tamSatinAl();if(ok){toast(t('tamOk'));tamKapat(true);}});on('tRestore',async()=>{const ok=await tamGeriYukle();toast(ok?t('tamOk'):t('tamNone'));if(ok)tamKapat(true);});on('tLater',()=>tamKapat(false));on('setFeed',()=>feedback());
 let helpRet=null;on('setHelp',()=>{helpRet='ovSet';hide('ovSet');show('ovHelp');});
-on('setErase',()=>{if(!eraseArm){eraseArm=true;refreshUI();setTimeout(()=>{eraseArm=false;refreshUI();},4000);return;}try{localStorage.removeItem(KAYIT);}catch(e){}location.reload();});
+// Verilerimi sil: ayrı soru ekranı. "Vazgeç" tam dokunulan yere gelir ve "Evet, sil" ilk 0,6 sn işlemez; art arda dokunuş silemez.
+// Satın alınmış Tam Sürüm kalır; silindi: sayfa yenilenene kadar süren oyun eski kaydı geri yazamaz.
+on('setErase',()=>{const r=$('setErase').getBoundingClientRect(),k=$('silKutu');k.style.transform='';show('ovSil');silAn=Date.now();
+ const o=$('ovSil').getBoundingClientRect(),z=o.width/$('ovSil').offsetWidth||1,q=k.getBoundingClientRect(),v=$('silHayir').getBoundingClientRect(),kay=(a,b,m0,m1,x,y)=>Math.max(m0+4-a,Math.min(m1-4-b,x-y))/z;
+ k.style.transform=`translate(${kay(q.left,q.right,o.left,o.right,r.left+r.width/2,v.left+v.width/2)}px,${kay(q.top,q.bottom,o.top,o.bottom,r.top+r.height/2,v.top+v.height/2)}px)`;});
+on('silHayir',()=>{hide('ovSil');odakla($('setErase'));$('setErase').focus();});
+on('silEvet',()=>{if(silindi||Date.now()-silAn<600)return;silindi=true;persist=()=>{};try{[KAYIT,KAYIT+'·eski','mranduv_ses_ayar','mranduv_grafik','mranduv_grafik_oto','mranduv_yazi','mrAnduvTitresim','mrAnduvHis','mrAnduvFM'].forEach(k=>localStorage.removeItem(k));if(save.tam)localStorage.setItem(KAYIT,JSON.stringify({tam:true,tamNeden:save.tamNeden}));}catch(e){}location.reload();});
 on('setOk',()=>{hide('ovSet');if(retTo){show(retTo);retTo=null;}});
 on('hReset',()=>{save.rh=[];persist();toast(t('guideReset'));});
 on('hOk',()=>{hide('ovHelp');if(helpRet){show(helpRet);helpRet=null;}else if(retTo){show(retTo);retTo=null;}});
@@ -195,9 +201,9 @@ const kaynak={pad:{},klavye:{},kol:{}};let onceki={},odak=null,kumandaIzi=false;
 function aktifKap(){for(const id of OVS){if(id==='coach'){if(coachOn&&vis('coach'))return $('coach');continue;}if(vis(id))return $(id);}return null;}
 const gorunur=el=>!!el&&!el.hidden&&el.offsetParent!==null&&el.getBoundingClientRect().width>0;
 const dugmeler=kap=>[...kap.querySelectorAll('button:not([disabled])')].filter(gorunur);
-const VARS='#tBuy,#coachOk,#lTr,#bPusu,#bFree,#pRes,#setOk,#hOk,#wGo,#rLater,#selList .gson,#selList button';
+const VARS='#silHayir,#tBuy,#coachOk,#lTr,#bPusu,#bFree,#pRes,#setOk,#hOk,#wGo,#rLater,#selList .gson,#selList button';
 function varsayilan(kap){const l=dugmeler(kap);for(const q of VARS.split(',')){const b=l.find(x=>x.matches(q));if(b)return b;}return l[0]||null;}
-const GERI={ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
+const GERI={ovSil:'#silHayir',ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
 function odakla(b){document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));odak=b;if(b&&kumandaIzi){b.classList.add('tp-odak');try{b.scrollIntoView({block:'nearest'});}catch(e){}}}
 function odakSifirla(){odak=null;document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));}
 function odakTasi(kap,yon){const l=dugmeler(kap);if(!odak||!l.includes(odak))return odakla(varsayilan(kap));
@@ -213,7 +219,10 @@ function olay(tus){const kap=aktifKap();
  if(tus==='b'||tus==='menu'){const q=GERI[kap.id];if(q){const g=kap.querySelector(q);if(g&&gorunur(g))g.click();}}}
 const kisa={};function bas(k,tus,v){if(!!kaynak[k][tus]===v)return;kaynak[k][tus]=v;if(v){kisa[tus]=true;kumandaIzi=true;initAudio();}}
 const KLAVYE={ArrowUp:'yukari',KeyW:'yukari',ArrowDown:'asagi',KeyS:'asagi',ArrowLeft:'sol',KeyA:'sol',ArrowRight:'sag',KeyD:'sag',Enter:'a',NumpadEnter:'a',Space:'a',KeyZ:'a',KeyK:'a',KeyX:'b',KeyJ:'b',ShiftLeft:'b',ShiftRight:'b',ControlLeft:'b',Backspace:'b',Escape:'menu',KeyP:'menu',KeyQ:'q',KeyE:'e'};
-addEventListener('keydown',e=>{const k=KLAVYE[e.code];if(!k)return;e.preventDefault();if(!e.repeat)bas('klavye',(aktifKap()&&e.code==='Escape')?'b':k,true);},true);
+addEventListener('keydown',e=>{const k=KLAVYE[e.code];if(!k||(e.key==='Shift'&&vis('ovSil')))return;/* soruda Shift+Tab geri gider, pencereyi kapatmaz */e.preventDefault();if(!e.repeat)bas('klavye',(aktifKap()&&e.code==='Escape')?'b':k,true);},true);
+/* Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez */
+addEventListener('keydown',e=>{const kap=aktifKap();if(e.key!=='Tab'||!kap)return;const l=dugmeler(kap);if(!l.length)return;e.preventDefault();kumandaIzi=true;
+ const i=l.indexOf(odak);const b=i<0?varsayilan(kap):l[(i+(e.shiftKey?-1:1)+l.length)%l.length];odakla(b);b.focus({preventScroll:true});},true);
 addEventListener('keyup',e=>{const k=KLAVYE[e.code];if(!k)return;e.preventDefault();bas('klavye',k,false);if(e.code==='Escape')bas('klavye','b',false);},true);
 addEventListener('blur',()=>{for(const k in kaynak)for(const x in kaynak[k])kaynak[k][x]=false;});
 function kolOku(){const kollar=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];if(!kollar.length)return;
