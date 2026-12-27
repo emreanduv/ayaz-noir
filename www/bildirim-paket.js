@@ -30,7 +30,6 @@ BildirimOrtak.kur({
     ]
   },
   ayarSatiri: '#setHelp',
-  silDugmesi: '#setErase',
   kayitAnahtari: /^ayaz_v1$/,
   renk: { zemin: '#121822', yazi: '#e9eef3', vurgu: '#e2b866' }
 });
