@@ -127,6 +127,9 @@ const NP=()=>CAP&&CAP.Plugins&&CAP.Plugins.NativePurchases;
 const tamMi=()=>!satisVar()||!!save.tam;
 const tamAlinabilir=()=>satisVar()&&!save.tam;
 function tamAc(neden){save.tam=true;save.tamNeden=save.tamNeden||neden;tamKoru();persist();refreshUI();}
+/* hak iCloud'dan ya da öteki kayıttan geldi: oyun yeniden açılmadan açılır; soru kapanınca kayda da işlenir */
+if(window.ESITLE_HAK)ESITLE_HAK.geldi=()=>{save.tam=true;refreshUI();if(vis('ovTam'))tamKapat(true);};
+addEventListener('mranduv-esitle-soru',e=>{if(!e.detail.acik)setTimeout(()=>{tamKoru();if(save.tam)persist();refreshUI();},1200);});
 let tamSonra=null,tamVaz=null,tamFiyat='';
 async function tamFiyatOku(){if(!satisVar()||!NP())return'';try{const r=await NP().getProducts({productIdentifiers:[TAM_URUN],productType:'inapp'});return(r&&r.products&&r.products[0]&&r.products[0].priceString)||'';}catch(e){return'';}}
 async function tamSatinAl(){if(!NP())return false;try{const r=await NP().purchaseProduct({productIdentifier:TAM_URUN,productType:'inapp',quantity:1});if(r&&r.transactionId){tamAc('satin');return true;}}catch(e){}return false;}
