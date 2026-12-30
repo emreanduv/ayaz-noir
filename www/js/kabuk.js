@@ -11,6 +11,10 @@ const KAYIT='ayaz_v1';
 let save={sound:true,shake:true,unlocked:1,best:0,tam:false,rh:[],done:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KAYIT)||'{}'));}catch(e){}
 if(!Array.isArray(save.rh))save.rh=[];
+/* Tam Sürüm hakkı ayrı anahtarda da durur: eşitlemede öteki kayıt seçilse ya da kayıt başka cihazda silinse de kaybolmaz; yedekteki kayıttan da alınır (·t: gerçek değişiklik, iCloud'a da gider) */
+const TAMK='ayaz_tam';
+function tamKoru(){try{const L=localStorage;if(!L.getItem(TAMK)&&(save.tam||['·eski','·eski2','·eski3','·eski0'].some(x=>/"tam":true/.test(L.getItem(KAYIT+x))))){L.setItem(TAMK,'1');L.setItem(TAMK+'·t',String(Date.now()));}if(L.getItem(TAMK))save.tam=true;}catch(e){}}
+tamKoru();
 function persist(){try{localStorage.setItem(KAYIT,JSON.stringify(save));}catch(e){}}
 const APP_VER='1.2.2';
 const $=id=>document.getElementById(id);
@@ -122,7 +126,10 @@ const satisVar=()=>(native&&['ios','android'].includes(CAP.getPlatform&&CAP.getP
 const NP=()=>CAP&&CAP.Plugins&&CAP.Plugins.NativePurchases;
 const tamMi=()=>!satisVar()||!!save.tam;
 const tamAlinabilir=()=>satisVar()&&!save.tam;
-function tamAc(neden){save.tam=true;save.tamNeden=save.tamNeden||neden;persist();refreshUI();}
+function tamAc(neden){save.tam=true;save.tamNeden=save.tamNeden||neden;tamKoru();persist();refreshUI();}
+/* hak iCloud'dan ya da öteki kayıttan geldi: oyun yeniden açılmadan açılır; soru kapanınca kayda da işlenir */
+if(window.ESITLE_HAK)ESITLE_HAK.geldi=()=>{save.tam=true;refreshUI();if(vis('ovTam'))tamKapat(true);};
+addEventListener('mranduv-esitle-soru',e=>{if(!e.detail.acik)setTimeout(()=>{tamKoru();if(save.tam)persist();refreshUI();},1200);});
 let tamSonra=null,tamVaz=null,tamFiyat='';
 async function tamFiyatOku(){if(!satisVar()||!NP())return'';try{const r=await NP().getProducts({productIdentifiers:[TAM_URUN],productType:'inapp'});return(r&&r.products&&r.products[0]&&r.products[0].priceString)||'';}catch(e){return'';}}
 async function tamSatinAl(){if(!NP())return false;try{const r=await NP().purchaseProduct({productIdentifier:TAM_URUN,productType:'inapp',quantity:1});if(r&&r.transactionId){tamAc('satin');return true;}}catch(e){}return false;}
